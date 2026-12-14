@@ -1,4 +1,4 @@
-"""Build minimal ICC Plus 2 test projects from ICCPlus/demo-project.json.
+"""Build minimal ICC Plus 2 test projects from fixtures/demo-project.json.
 
 Run:  uv run python build_fixtures.py     (or plain python3; stdlib only)
 Writes fixture-*.json next to this file.
@@ -8,8 +8,7 @@ import json
 import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
-REPO = HERE.parents[2] / "ICCPlus"
-DEMO = json.loads((REPO / "demo-project.json").read_text())
+DEMO = json.loads((HERE.parent / "demo-project.json").read_text())
 
 ROW_TMPL = {k: v for k, v in DEMO["rows"][0].items() if k != "objects"}
 CHOICE_TMPL = {k: v for k, v in DEMO["rows"][0]["objects"][0].items()}

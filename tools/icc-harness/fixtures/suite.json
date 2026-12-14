@@ -1,0 +1,30 @@
+{
+ "_note": "Every case file the suite runs, the project(s) it runs against and its driver. Paths are relative to fixtures/. Driver 'run' is icc_harness.run (choice select/deselect only); 'ms' is icc_harness.ms (also addons, multi-select +/- ticks, counter, rendered text and point-bar text). Read by icc_harness.suite.",
+ "entries": [
+  {"cases": "cases-demo.json", "projects": ["demo-project.json"], "driver": "run"},
+  {"cases": "cases-demo-fixed.json", "projects": ["demo-project.fixed.json"], "driver": "run"},
+  {"cases": "cases-batman-smoke.json", "projects": ["batman-arkham-jump-upgrade-choices-project.json"], "driver": "run"},
+  {"cases": "cases-expr-reflow.json", "projects": ["demo-project.expr-signfix.json"], "driver": "run"},
+  {"cases": "engine/cases-discount.json", "projects": ["engine/fixture-discount.json"], "driver": "run"},
+  {"cases": "engine/cases-negreq.json", "projects": ["engine/fixture-negreq.json"], "driver": "run"},
+  {"cases": "engine/cases-points.json", "projects": ["engine/fixture-points.json"], "driver": "run"},
+  {"cases": "engine/cases-stipend.json", "projects": ["engine/fixture-stipend.json"], "driver": "run"},
+  {"cases": "engine/cases-vis.json", "projects": ["engine/fixture-vis-show.json", "engine/fixture-vis-noshow.json"], "driver": "run"},
+  {"cases": "engine/cases-vis-hidden.json", "projects": ["engine/fixture-vis-hidden.json"], "driver": "run"},
+  {"cases": "engine/cases-groupcap.json", "projects": ["engine/fixture-groupcap.json"], "driver": "run"},
+  {"cases": "engine/cases-groupcap-k.json", "projects": ["engine/fixture-groupcap-k1.json", "engine/fixture-groupcap-k2.json", "engine/fixture-groupcap-k3.json"], "driver": "run"},
+  {"cases": "engine/cases-rowcap.json", "projects": ["engine/fixture-rowcap.json"], "driver": "run"},
+  {"cases": "engine/cases-freedisplay.json", "projects": ["engine/fixture-freedisplay.json"], "driver": "run"},
+  {"cases": "engine/cases-free100.json", "projects": ["engine/fixture-free100.json"], "driver": "run"},
+  {"cases": "engine/cases-freelabel.json", "projects": ["engine/fixture-freelabel.json"], "driver": "run"},
+  {"cases": "engine/cases-addons.json", "projects": ["engine/fixture-addons.json"], "driver": "ms"},
+  {"cases": "engine/cases-stipend2.json", "projects": ["engine/fixture-stipend2.json"], "driver": "ms"},
+  {"cases": "engine/cases-origincap.json", "projects": ["engine/fixture-origincap.json"], "driver": "ms"},
+  {"cases": "engine/cases-stipend3.json", "projects": ["engine/fixture-stipend3.json"], "driver": "ms"},
+  {"cases": "engine/cases-msaddon.json", "projects": ["engine/fixture-msaddon.json"], "driver": "ms"},
+  {"cases": "engine/cases-msprice.json", "projects": ["engine/fixture-msprice.json"], "driver": "ms"},
+  {"cases": "engine/cases-multi.json", "projects": ["engine/fixture-multi.json"], "driver": "ms"},
+  {"cases": "engine/cases-multitier.json", "projects": ["engine/fixture-multitier.json"], "driver": "ms"}
+ ],
+ "checks": ["verify_selectors.py", "verify_settle.py", "verify_roundtrip.py"]
+}

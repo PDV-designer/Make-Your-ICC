@@ -1,6 +1,6 @@
 """Acceptance check for icc_harness.selectors against the real built Viewer.
 
-Run: `cd tools/icc-harness && uv run python verify_selectors.py`
+Run: `cd tools/icc-harness && uv run python verify_selectors.py` (bundle from $ICC_BUNDLE)
 
 Exercises every value selectors.py exports, on three projects derived from
 demo-project.json (derived copies are written to a temp dir; nothing in the repo or in
@@ -17,11 +17,12 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 from icc_harness import selectors as S
+from icc_harness.paths import DEMO_PROJECT as DEMO
+from icc_harness.paths import viewer_dir
 from icc_harness.serve import serve_project
 
-REPO = Path(__file__).resolve().parents[2]
-VIEWER = REPO / "Viewer"
-DEMO = REPO / "demo-project.json"
+# The bundle comes from $ICC_BUNDLE, else bundles/upstream-v2.11.4 (paths.py).
+VIEWER = viewer_dir()
 
 BAR_JS = """() => [...document.querySelectorAll(
   '.pointbar-center--viewer span[translate="no"]')].map(s => s.textContent.trim())"""

@@ -1,13 +1,12 @@
-"""Harness driver for multi-select ticks, addons, groups and rendered text.
+"""Driver for multi-select ticks, addons and rendered text (from moon-jump run_ms.py).
 
-Superset of `run_addon.py`: it can click choices and addons, and it can also
-press the `+` / `-` buttons of a multi-select counter and assert on the text a
-choice renders. That last part is what a "price display" score (a score with
-`id: ""`) has to be checked against, since such a score moves no point total.
+Superset of the stock driver (`icc_harness.run`): it clicks choices and addons, presses
+the `+` / `-` buttons of a multi-select counter, and asserts on the text a choice
+renders. That last part is what a "price display" score (a score with `id: ""`) has to
+be checked against, since such a score moves no point total. It also covers everything
+the former `run_addon.py` driver did; `icc_harness.addon` is an alias for this module.
 
-Run from ICCPlus/tools/icc-harness:
-
-    uv run python <engine>/run_ms.py <project.json> --cases <cases.json>
+    uv run python -m icc_harness.ms <project.json> --cases <cases.json> [--bundle DIR]
 
 Cases file:
 
@@ -21,7 +20,14 @@ Cases file:
                            "text_lacks": {id: ["fragment", ...]},
                            "bar_has": [...], "bar_lacks": [...]}}]}
 
-Exit code 0 iff every case matched.
+`id` in "select"/"deselect" may be a choice id or an addon id. Addons render as
+`div.addon-<addonId>` carrying `addon-selected`/`addon-unselected` and
+`addon-enabled`/`addon-disabled`, the same shape the choice selectors use. The point
+bar is the app `<header>`; `bar` is its rendered text, which is how
+`pointType.activatedId` / `isNotShownPointBar` visibility is observed.
+
+Result statuses match `icc_harness.run`: "ok", "mismatch", "error". Exit code 0 iff
+every case is "ok".
 """
 import argparse
 import json
@@ -30,10 +36,9 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]
-                       / "ICCPlus" / "tools" / "icc-harness"))
-from icc_harness.serve import serve_project      # noqa: E402
-from icc_harness.viewer import open_viewer       # noqa: E402
+from .paths import viewer_dir
+from .serve import serve_project
+from .viewer import open_viewer
 
 READ_STATE_JS = r"""() => {
   const app = window.debugApp;
@@ -142,62 +147,75 @@ def check(state, expect):
     return bad
 
 
-def main():
+def run_cases(browser, app_dir: Path, project: Path, cases: list[dict],
+              dump_text: "list[str] | tuple[str, ...]" = ()) -> list[dict]:
+    """Run `cases` against `project` in the Viewer at `app_dir`; one result per case."""
+    results = []
+    with serve_project(app_dir, project) as base_url:
+        for case in cases:
+            page = browser.new_page()
+            errs = []
+            page.on("pageerror", lambda e: errs.append(str(e)))
+            page.on("console",
+                    lambda m: errs.append(f"[console.{m.type}] {m.text}")
+                    if m.type == "error" else None)
+            try:
+                open_viewer(page, base_url)
+                for action in case["actions"]:
+                    (verb, oid), = action.items()
+                    if verb == "plus":
+                        tick(page, oid, +1)
+                    elif verb == "minus":
+                        tick(page, oid, -1)
+                    elif verb in ("select", "deselect"):
+                        set_obj(page, oid, verb == "select")
+                    else:
+                        raise ValueError(f"unknown action verb {verb!r}")
+                state = page.evaluate(READ_STATE_JS)
+                bad = check(state, case.get("expect", {}))
+                status = "error" if errs else ("mismatch" if bad else "ok")
+                r = {"case": case["name"], "status": status,
+                     "mismatches": bad, "errors": errs}
+                for oid in dump_text:
+                    r.setdefault("text", {})[oid] = state["texts"].get(oid)
+                if bad or errs:
+                    r["totals"] = state["totals"]
+                    r["counters"] = state["counters"]
+                    r["bar"] = state["bar"]
+            except Exception as exc:
+                r = {"case": case["name"], "status": "error", "error": repr(exc),
+                     "errors": errs}
+            finally:
+                page.close()
+            results.append(r)
+    return results
+
+
+def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("project", type=Path)
     ap.add_argument("--cases", type=Path, required=True)
     ap.add_argument("--dump-text", action="append", default=[],
                     help="print this object's rendered text per case")
     ap.add_argument("--only", help="run only cases whose name contains this")
+    ap.add_argument("--bundle", type=Path, default=None,
+                    help="bundle directory (see paths.py)")
+    ap.add_argument("--app-dir", type=Path, default=None,
+                    help="Viewer directory; overrides --bundle")
     args = ap.parse_args()
     cases = json.loads(args.cases.read_text())["cases"]
     if args.only:
         cases = [c for c in cases if args.only in c["name"]]
-    app_dir = Path(__file__).resolve().parents[3] / "ICCPlus" / "Viewer"
-    results, failed = [], False
+    app_dir = args.app_dir or viewer_dir(args.bundle)
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        with serve_project(app_dir, args.project) as base_url:
-            for case in cases:
-                page = browser.new_page()
-                errs = []
-                page.on("pageerror", lambda e: errs.append(str(e)))
-                page.on("console",
-                        lambda m: errs.append(f"[console.{m.type}] {m.text}")
-                        if m.type == "error" else None)
-                try:
-                    open_viewer(page, base_url)
-                    for action in case["actions"]:
-                        (verb, oid), = action.items()
-                        if verb == "plus":
-                            tick(page, oid, +1)
-                        elif verb == "minus":
-                            tick(page, oid, -1)
-                        else:
-                            set_obj(page, oid, verb == "select")
-                    state = page.evaluate(READ_STATE_JS)
-                    bad = check(state, case.get("expect", {}))
-                    r = {"case": case["name"],
-                         "status": "ok" if not bad and not errs else "FAIL",
-                         "mismatches": bad, "errors": errs}
-                    for oid in args.dump_text:
-                        r.setdefault("text", {})[oid] = state["texts"].get(oid)
-                    if bad or errs:
-                        r["totals"] = state["totals"]
-                        r["counters"] = state["counters"]
-                    failed |= bool(bad or errs)
-                except Exception as exc:
-                    r = {"case": case["name"], "status": "ERROR",
-                         "error": repr(exc)}
-                    failed = True
-                finally:
-                    page.close()
-                results.append(r)
+        results = run_cases(browser, app_dir, args.project, cases, args.dump_text)
         browser.close()
     print(json.dumps(results, indent=1))
     for r in results:
         print(f"{r['case']:62s} {r['status']}", file=sys.stderr)
-    return 1 if failed else 0
+    return 0 if all(r["status"] == "ok" for r in results) else 1
 
 
-sys.exit(main())
+if __name__ == "__main__":
+    sys.exit(main())

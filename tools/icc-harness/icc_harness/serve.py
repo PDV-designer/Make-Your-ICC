@@ -7,6 +7,13 @@ import threading
 from pathlib import Path
 
 
+class _QuietHandler(http.server.SimpleHTTPRequestHandler):
+    """Static handler that does not print a line per request to stderr."""
+
+    def log_message(self, format, *args):  # noqa: A002 (stdlib signature)
+        pass
+
+
 @contextlib.contextmanager
 def serve_project(app_dir: Path, project_json: Path):
     """Yield a base URL serving app_dir's contents with project_json as /project.json.
@@ -28,9 +35,7 @@ def serve_project(app_dir: Path, project_json: Path):
         shutil.copyfile(project_json, root / "project.json")
 
         def handler(*args, **kwargs):
-            return http.server.SimpleHTTPRequestHandler(
-                *args, directory=str(root), **kwargs
-            )
+            return _QuietHandler(*args, directory=str(root), **kwargs)
 
         server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
         thread = threading.Thread(target=server.serve_forever, daemon=True)

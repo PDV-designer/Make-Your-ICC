@@ -13,6 +13,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from .paths import DEMO_PROJECT, viewer_dir
 from .serve import serve_project
 
 # Dead-end probe (kept as evidence): the task brief assumed Vue 2 + Vuex.
@@ -92,10 +93,9 @@ PROBE_DOM_JS = """() => ({
 
 
 def main() -> None:
-    # Resolve the repo root from this file's location, as run.py and roundtrip.py do:
-    # cwd heuristics break when the module is invoked from anywhere but tools/icc-harness.
-    repo = Path(__file__).resolve().parents[3]
-    project = Path(sys.argv[1]) if len(sys.argv) > 1 else repo / "demo-project.json"
+    # Paths resolve from the harness's own location (paths.py), never from cwd. The
+    # bundle comes from $ICC_BUNDLE, else bundles/upstream-v2.11.4.
+    project = Path(sys.argv[1]) if len(sys.argv) > 1 else DEMO_PROJECT
     probes = {
         "vue_dead_end": PROBE_VUE_JS,
         "framework": PROBE_FRAMEWORK_JS,
@@ -103,7 +103,7 @@ def main() -> None:
         "state": PROBE_STATE_JS,
         "dom": PROBE_DOM_JS,
     }
-    with serve_project(repo / "Viewer", project) as base:
+    with serve_project(viewer_dir(), project) as base:
         with sync_playwright() as p:
             browser = p.chromium.launch()
             page = browser.new_page()

@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 
 from .artifacts import new_run_dir, write_failure_artifacts
 from .canon import canonicalize, diff_paths, normalize_export
+from .paths import editor_dir
 from .serve import serve_project
 
 # Finding T5-1: the editor's entry screen is a menu; the creator must be opened first.
@@ -94,10 +95,11 @@ def main() -> int:
     ap.add_argument("project", type=Path)
     ap.add_argument("--raw", action="store_true",
                     help="skip documented editor-normalization allowances in canon.py")
+    ap.add_argument("--bundle", type=Path, default=None,
+                    help="bundle directory whose root holds the editor (see paths.py)")
     args = ap.parse_args()
-    # Resolve the repo root from this file's location, as run.py does: cwd heuristics break
-    # when the module is invoked from anywhere but tools/icc-harness.
-    repo = Path(__file__).resolve().parents[3]
+    # Paths resolve from the harness's own location (paths.py), never from cwd.
+    repo = editor_dir(args.bundle)
 
     original = json.loads(args.project.read_text(encoding="utf-8"))
     exported = roundtrip(args.project, repo)

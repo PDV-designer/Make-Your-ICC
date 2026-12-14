@@ -1,23 +1,25 @@
-"""Drive a multi-select (+/-) choice in the real Viewer.
+"""Trace a multi-select (+/-) choice in the Viewer (from moon-jump run_multi.py).
 
-The stock harness (icc_harness.run) only clicks a choice root, which toggles a
-plain choice. A `isSelectableMultiple` choice renders a counter
-(`div.multi-counter` with an `i.mdi-plus` / `i.mdi-minus`), so ticking it needs
-its own clicks. Run from tools/icc-harness:
+The stock driver (`icc_harness.run`) only clicks a choice root, which toggles a plain
+choice. An `isSelectableMultiple` choice renders a counter (`div.multi-counter` with an
+`i.mdi-plus` / `i.mdi-minus`), so ticking it needs its own clicks. This prints the
+totals, the counter text and the choice state after every tick. It asserts nothing;
+`fixtures/engine/cases-multi.json` holds the assertions for the suite (driver `ms`).
 
-    uv run python /path/to/run_multi.py <project.json> <choice-id> <n-plus> <n-minus>
+    uv run python -m icc_harness.multi <project.json> <choice-id> <n-plus> <n-minus> \
+        [--bundle DIR]
 """
+import argparse
 import json
 import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]
-                      / "ICCPlus" / "tools" / "icc-harness"))
-from icc_harness import selectors as S          # noqa: E402
-from icc_harness.serve import serve_project     # noqa: E402
-from icc_harness.viewer import open_viewer, read_state  # noqa: E402
+from . import selectors as S
+from .paths import viewer_dir
+from .serve import serve_project
+from .viewer import open_viewer, read_state
 
 COUNTER_JS = """(cid) => {
   const el = document.querySelector('.choice-' + CSS.escape(cid));
@@ -28,9 +30,16 @@ COUNTER_JS = """(cid) => {
 
 
 def main() -> int:
-    project = Path(sys.argv[1]).resolve()
-    cid, n_plus, n_minus = sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
-    app_dir = Path(__file__).resolve().parents[3] / "ICCPlus" / "Viewer"
+    ap = argparse.ArgumentParser()
+    ap.add_argument("project", type=Path)
+    ap.add_argument("choice")
+    ap.add_argument("n_plus", type=int)
+    ap.add_argument("n_minus", type=int)
+    ap.add_argument("--bundle", type=Path, default=None)
+    args = ap.parse_args()
+    project = args.project.resolve()
+    cid = args.choice
+    app_dir = viewer_dir(args.bundle)
     trace = []
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -46,11 +55,11 @@ def main() -> int:
                               "choice": st["choices"][cid]})
 
             snap("initial")
-            for i in range(n_plus):
+            for i in range(args.n_plus):
                 page.click(f"{root} .multi-counter .mdi-plus", timeout=5000)
                 page.wait_for_timeout(300)
                 snap(f"plus#{i + 1}")
-            for i in range(n_minus):
+            for i in range(args.n_minus):
                 page.click(f"{root} .multi-counter .mdi-minus", timeout=5000)
                 page.wait_for_timeout(300)
                 snap(f"minus#{i + 1}")
