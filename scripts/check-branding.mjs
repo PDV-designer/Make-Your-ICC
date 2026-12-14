@@ -22,6 +22,7 @@ export const RULES = [
     // Case-sensitive, so the folder name ICCPlus_Viewer/ is not matched.
     { id: 'icc-plus-desktop', pattern: /ICCPlus-Desktop|com\.iccplus\.app|iccplus_desktop|iccplus_viewer|"name": "iccplus"/ },
     { id: 'cyoa-plus', pattern: /CYOA Plus/i },
+    { id: 'creator-plus', pattern: /Creator Plus/i },
 ];
 
 export const ALLOWED = [

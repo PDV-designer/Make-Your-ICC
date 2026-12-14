@@ -15,9 +15,10 @@ test('flags each kind of upstream branding', () => {
         { path: 'index.html', text: '<title>ICC Plus 2</title>' },
         { path: 'viewer/index.html', text: '<title>CYOA Plus 2</title>' },
         { path: 'desktop/build.js', text: "appId: 'com.iccplus.app'" },
+        { path: 'src/About.svelte', text: '<b>Interactive CYOA Creator Plus</b>' },
     ];
     const rules = findViolations(files, RULES, []).map((v) => v.rule).sort();
-    assert.deepEqual(rules, ['cyoa-plus', 'hikawasisters', 'icc-plus-desktop', 'icc-plus-name', 'ko-fi', 'wahaha303'].sort());
+    assert.deepEqual(rules, ['creator-plus', 'cyoa-plus', 'hikawasisters', 'icc-plus-desktop', 'icc-plus-name', 'ko-fi', 'wahaha303'].sort());
 });
 
 test('reports the file and line number of each match', () => {

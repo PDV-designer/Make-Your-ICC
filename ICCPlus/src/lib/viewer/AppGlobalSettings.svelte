@@ -197,7 +197,7 @@
         {:else if active === 'About'}
             <Paper role="tabpanel" variant="unelevated">
                 <PaperTitle class="text-center">
-                    <b>Interactive CYOA Creator Plus</b>
+                    <b>Make Your Interactive Choice Creator</b>
                 </PaperTitle>
                 <PaperContent>
                     <div class="container-fluid p-0">
