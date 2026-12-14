@@ -1,0 +1,22 @@
+{"cases":[
+ {"name":"A-one-origin-is-fine","actions":[{"select":"choice-a1"}],
+  "expect":{"totals":{"point-p1":990},"choices":{"choice-a1":{"selected":true}}}},
+ {"name":"A-second-origin-swaps-the-first-out","actions":[{"select":"choice-a1"},{"select":"choice-a3"}],
+  "expect":{"totals":{"point-p1":990},"choices":{"choice-a1":{"selected":false},"choice-a3":{"selected":true}}}},
+ {"name":"A-twisting-paths-allows-two","actions":[{"select":"choice-tp"},{"select":"choice-a1"},{"select":"choice-a3"}],
+  "expect":{"totals":{"point-p1":980},"choices":{"choice-a1":{"selected":true},"choice-a3":{"selected":true}}}},
+ {"name":"A-a-third-origin-swaps-the-oldest","actions":[{"select":"choice-tp"},{"select":"choice-a1"},{"select":"choice-a3"},{"select":"choice-a4"}],
+  "expect":{"totals":{"point-p1":980},"choices":{"choice-a1":{"selected":false},"choice-a3":{"selected":true},"choice-a4":{"selected":true}}}},
+ {"name":"A-dropping-twisting-paths-drops-an-origin","actions":[{"select":"choice-tp"},{"select":"choice-a1"},{"select":"choice-a3"},{"deselect":"choice-tp"}],
+  "expect":{"totals":{"point-p1":990}}},
+ {"name":"B-one-origin-is-fine","actions":[{"select":"choice-b1"}],
+  "expect":{"totals":{"point-p1":990}}},
+ {"name":"B-second-origin-swaps-the-first-out","actions":[{"select":"choice-b1"},{"select":"choice-b3"}],
+  "expect":{"totals":{"point-p1":990},"choices":{"choice-b1":{"selected":false},"choice-b3":{"selected":true}}}},
+ {"name":"B-twisting-paths-allows-two","actions":[{"select":"choice-tp"},{"select":"choice-b1"},{"select":"choice-b3"}],
+  "expect":{"totals":{"point-p1":980},"choices":{"choice-b1":{"selected":true},"choice-b3":{"selected":true}}}},
+ {"name":"B-a-third-origin-swaps-the-oldest","actions":[{"select":"choice-tp"},{"select":"choice-b1"},{"select":"choice-b3"},{"select":"choice-b4"}],
+  "expect":{"totals":{"point-p1":980},"choices":{"choice-b1":{"selected":false},"choice-b3":{"selected":true},"choice-b4":{"selected":true}}}},
+ {"name":"C-control-flat-cap-of-one","actions":[{"select":"choice-tp"},{"select":"choice-c1"},{"select":"choice-c3"}],
+  "expect":{"totals":{"point-p1":990},"choices":{"choice-c1":{"selected":false},"choice-c3":{"selected":true}}}}
+]}

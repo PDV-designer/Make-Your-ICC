@@ -1,0 +1,192 @@
+{
+ "_note": "Assertions for fixture-multi.json, written for T0.2 from the trace recorded in moon-jump engine-notes.md section 5 (v2.10.4, run_multi.py choice-mul 5 2). The choice grants 100 per tick, capped at 3 ticks; minus refunds symmetrically. Driver: ms.",
+ "cases": [
+  {
+   "name": "plus-0",
+   "actions": [],
+   "expect": {
+    "totals": {
+     "point-p1": 0
+    },
+    "counter": {
+     "choice-mul": "0"
+    }
+   }
+  },
+  {
+   "name": "plus-1",
+   "actions": [
+    {
+     "plus": "choice-mul"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 100
+    },
+    "counter": {
+     "choice-mul": "1"
+    }
+   }
+  },
+  {
+   "name": "plus-2",
+   "actions": [
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "plus": "choice-mul"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 200
+    },
+    "counter": {
+     "choice-mul": "2"
+    }
+   }
+  },
+  {
+   "name": "plus-3",
+   "actions": [
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "plus": "choice-mul"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 300
+    },
+    "counter": {
+     "choice-mul": "3"
+    }
+   }
+  },
+  {
+   "name": "plus-4",
+   "actions": [
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "plus": "choice-mul"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 300
+    },
+    "counter": {
+     "choice-mul": "3"
+    }
+   }
+  },
+  {
+   "name": "plus-5",
+   "actions": [
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "plus": "choice-mul"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 300
+    },
+    "counter": {
+     "choice-mul": "3"
+    }
+   }
+  },
+  {
+   "name": "plus-5-minus-1",
+   "actions": [
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "minus": "choice-mul"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 200
+    },
+    "counter": {
+     "choice-mul": "2"
+    }
+   }
+  },
+  {
+   "name": "plus-5-minus-2",
+   "actions": [
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "plus": "choice-mul"
+    },
+    {
+     "minus": "choice-mul"
+    },
+    {
+     "minus": "choice-mul"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 100
+    },
+    "counter": {
+     "choice-mul": "1"
+    }
+   }
+  }
+ ]
+}

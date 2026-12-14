@@ -1,0 +1,310 @@
+{
+ "_note": "Assertions for fixture-multitier.json, written for T0.2 from the totals recorded in moon-jump engine-notes.md section 13 (v2.10.4, run_multitier.py). Starting total 1000. 'self' puts the tier surcharges on the counter and over-charges at tick 4 (spent 100/200/400/700); 'host' puts them on an auto-active host and is correct (100/200/400/600, symmetric refund); 'mul' is multiplyByTimes, triangular (100/300/600/1000). Driver: ms. Minus cases exist only for 'host', the one variant whose refund was recorded.",
+ "cases": [
+  {
+   "name": "self-plus-1",
+   "actions": [
+    {
+     "plus": "choice-mself"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 900
+    },
+    "counter": {
+     "choice-mself": "1"
+    }
+   }
+  },
+  {
+   "name": "self-plus-2",
+   "actions": [
+    {
+     "plus": "choice-mself"
+    },
+    {
+     "plus": "choice-mself"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 800
+    },
+    "counter": {
+     "choice-mself": "2"
+    }
+   }
+  },
+  {
+   "name": "self-plus-3",
+   "actions": [
+    {
+     "plus": "choice-mself"
+    },
+    {
+     "plus": "choice-mself"
+    },
+    {
+     "plus": "choice-mself"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 600
+    },
+    "counter": {
+     "choice-mself": "3"
+    }
+   }
+  },
+  {
+   "name": "self-plus-4",
+   "actions": [
+    {
+     "plus": "choice-mself"
+    },
+    {
+     "plus": "choice-mself"
+    },
+    {
+     "plus": "choice-mself"
+    },
+    {
+     "plus": "choice-mself"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 300
+    },
+    "counter": {
+     "choice-mself": "4"
+    }
+   }
+  },
+  {
+   "name": "host-plus-1",
+   "actions": [
+    {
+     "plus": "choice-mhost"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 900
+    },
+    "counter": {
+     "choice-mhost": "1"
+    }
+   }
+  },
+  {
+   "name": "host-plus-2",
+   "actions": [
+    {
+     "plus": "choice-mhost"
+    },
+    {
+     "plus": "choice-mhost"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 800
+    },
+    "counter": {
+     "choice-mhost": "2"
+    }
+   }
+  },
+  {
+   "name": "host-plus-3",
+   "actions": [
+    {
+     "plus": "choice-mhost"
+    },
+    {
+     "plus": "choice-mhost"
+    },
+    {
+     "plus": "choice-mhost"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 600
+    },
+    "counter": {
+     "choice-mhost": "3"
+    }
+   }
+  },
+  {
+   "name": "host-plus-4",
+   "actions": [
+    {
+     "plus": "choice-mhost"
+    },
+    {
+     "plus": "choice-mhost"
+    },
+    {
+     "plus": "choice-mhost"
+    },
+    {
+     "plus": "choice-mhost"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 400
+    },
+    "counter": {
+     "choice-mhost": "4"
+    }
+   }
+  },
+  {
+   "name": "host-plus-4-minus-1",
+   "actions": [
+    {
+     "plus": "choice-mhost"
+    },
+    {
+     "plus": "choice-mhost"
+    },
+    {
+     "plus": "choice-mhost"
+    },
+    {
+     "plus": "choice-mhost"
+    },
+    {
+     "minus": "choice-mhost"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 600
+    },
+    "counter": {
+     "choice-mhost": "3"
+    }
+   }
+  },
+  {
+   "name": "host-plus-4-minus-2",
+   "actions": [
+    {
+     "plus": "choice-mhost"
+    },
+    {
+     "plus": "choice-mhost"
+    },
+    {
+     "plus": "choice-mhost"
+    },
+    {
+     "plus": "choice-mhost"
+    },
+    {
+     "minus": "choice-mhost"
+    },
+    {
+     "minus": "choice-mhost"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 800
+    },
+    "counter": {
+     "choice-mhost": "2"
+    }
+   }
+  },
+  {
+   "name": "mul-plus-1",
+   "actions": [
+    {
+     "plus": "choice-mmul"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 900
+    },
+    "counter": {
+     "choice-mmul": "1"
+    }
+   }
+  },
+  {
+   "name": "mul-plus-2",
+   "actions": [
+    {
+     "plus": "choice-mmul"
+    },
+    {
+     "plus": "choice-mmul"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 700
+    },
+    "counter": {
+     "choice-mmul": "2"
+    }
+   }
+  },
+  {
+   "name": "mul-plus-3",
+   "actions": [
+    {
+     "plus": "choice-mmul"
+    },
+    {
+     "plus": "choice-mmul"
+    },
+    {
+     "plus": "choice-mmul"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 400
+    },
+    "counter": {
+     "choice-mmul": "3"
+    }
+   }
+  },
+  {
+   "name": "mul-plus-4",
+   "actions": [
+    {
+     "plus": "choice-mmul"
+    },
+    {
+     "plus": "choice-mmul"
+    },
+    {
+     "plus": "choice-mmul"
+    },
+    {
+     "plus": "choice-mmul"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-p1": 0
+    },
+    "counter": {
+     "choice-mmul": "4"
+    }
+   }
+  }
+ ]
+}

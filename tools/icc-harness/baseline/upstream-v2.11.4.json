@@ -1,0 +1,1582 @@
+{
+ "bundle": {
+  "name": "upstream-v2.11.4",
+  "viewer_app_js": "app.DDzuB6SX.js",
+  "editor_app_js": "app.h9pYPoPz.js"
+ },
+ "case_files": [
+  {
+   "cases": "cases-demo.json",
+   "project": "demo-project.json",
+   "driver": "run",
+   "passed": 3,
+   "failed": 0,
+   "results": [
+    {
+     "case": "pick-1-3",
+     "status": "ok",
+     "totals": {
+      "point-kaz2": 1
+     }
+    },
+    {
+     "case": "pick-1-2",
+     "status": "ok",
+     "totals": {
+      "point-kaz2": 2
+     }
+    },
+    {
+     "case": "pick-1-2-3",
+     "status": "ok",
+     "totals": {
+      "point-kaz2": 5
+     }
+    }
+   ]
+  },
+  {
+   "cases": "cases-demo-fixed.json",
+   "project": "demo-project.fixed.json",
+   "driver": "run",
+   "passed": 4,
+   "failed": 0,
+   "results": [
+    {
+     "case": "pick-1-3",
+     "status": "ok",
+     "totals": {
+      "point-kaz2": 1
+     }
+    },
+    {
+     "case": "pick-1-2",
+     "status": "ok",
+     "totals": {
+      "point-kaz2": 2
+     }
+    },
+    {
+     "case": "pick-1-3-4",
+     "status": "ok",
+     "totals": {
+      "point-kaz2": 2
+     }
+    },
+    {
+     "case": "pick-1-2-3",
+     "status": "ok",
+     "totals": {
+      "point-kaz2": 3
+     }
+    }
+   ]
+  },
+  {
+   "cases": "cases-batman-smoke.json",
+   "project": "batman-arkham-jump-upgrade-choices-project.json",
+   "driver": "run",
+   "passed": 2,
+   "failed": 0,
+   "results": [
+    {
+     "case": "no-action-starting-totals",
+     "status": "ok",
+     "totals": {
+      "point-l97o": 1000,
+      "point-6yfc": 500
+     }
+    },
+    {
+     "case": "select-pulled-punches-cost-50",
+     "status": "ok",
+     "totals": {
+      "point-l97o": 950,
+      "point-6yfc": 500
+     }
+    }
+   ]
+  },
+  {
+   "cases": "cases-expr-reflow.json",
+   "project": "demo-project.expr-signfix.json",
+   "driver": "run",
+   "passed": 7,
+   "failed": 0,
+   "results": [
+    {
+     "case": "forward-1-3",
+     "status": "ok",
+     "totals": {
+      "point-kaz2": 1,
+      "point-cnt0": 2
+     }
+    },
+    {
+     "case": "forward-1-2",
+     "status": "ok",
+     "totals": {
+      "point-kaz2": 2,
+      "point-cnt0": 2
+     }
+    },
+    {
+     "case": "forward-1-2-3",
+     "status": "ok",
+     "totals": {
+      "point-kaz2": 3,
+      "point-cnt0": 3
+     }
+    },
+    {
+     "case": "reverse-3-2-1",
+     "status": "ok",
+     "totals": {
+      "point-kaz2": 3,
+      "point-cnt0": 3
+     }
+    },
+    {
+     "case": "toggle-churn",
+     "status": "ok",
+     "totals": {
+      "point-kaz2": 3,
+      "point-cnt0": 3
+     }
+    },
+    {
+     "case": "overshoot-retreat",
+     "status": "ok",
+     "totals": {
+      "point-kaz2": 3,
+      "point-cnt0": 3
+     }
+    },
+    {
+     "case": "full-set",
+     "status": "ok",
+     "totals": {
+      "point-kaz2": 4,
+      "point-cnt0": 4
+     }
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-discount.json",
+   "project": "engine/fixture-discount.json",
+   "driver": "run",
+   "passed": 13,
+   "failed": 0,
+   "results": [
+    {
+     "case": "baseline-no-discount",
+     "status": "ok",
+     "totals": {
+      "point-p1": 900,
+      "point-p2": 1000
+     }
+    },
+    {
+     "case": "multiply-0.5-discounter-first",
+     "status": "ok",
+     "totals": {
+      "point-p1": 950,
+      "point-p2": 1000
+     }
+    },
+    {
+     "case": "multiply-0.5-target-first-retroactive",
+     "status": "ok",
+     "totals": {
+      "point-p1": 950,
+      "point-p2": 1000
+     }
+    },
+    {
+     "case": "deselect-discounter-restores",
+     "status": "ok",
+     "totals": {
+      "point-p1": 900,
+      "point-p2": 1000
+     }
+    },
+    {
+     "case": "assignment-0-is-free",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000,
+      "point-p2": 1000
+     }
+    },
+    {
+     "case": "flat-minus-30",
+     "status": "ok",
+     "totals": {
+      "point-p1": 930,
+      "point-p2": 1000
+     }
+    },
+    {
+     "case": "isNotDiscountable-score-unaffected",
+     "status": "ok",
+     "totals": {
+      "point-p1": 900,
+      "point-p2": 1000
+     }
+    },
+    {
+     "case": "two-stackable-compound",
+     "status": "ok",
+     "totals": {
+      "point-p1": 975,
+      "point-p2": 1000
+     }
+    },
+    {
+     "case": "two-nonstackable-best-wins",
+     "status": "ok",
+     "totals": {
+      "point-p1": 930,
+      "point-p2": 1000
+     }
+    },
+    {
+     "case": "group-target",
+     "status": "ok",
+     "totals": {
+      "point-p1": 950,
+      "point-p2": 1000
+     }
+    },
+    {
+     "case": "point-type-filter",
+     "status": "ok",
+     "totals": {
+      "point-p1": 900,
+      "point-p2": 1000
+     }
+    },
+    {
+     "case": "row-target-applies-to-all",
+     "status": "ok",
+     "totals": {
+      "point-p1": 900,
+      "point-p2": 1000
+     }
+    },
+    {
+     "case": "low-limit-floor",
+     "status": "ok",
+     "totals": {
+      "point-p1": 940,
+      "point-p2": 1000
+     }
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-negreq.json",
+   "project": "engine/fixture-negreq.json",
+   "driver": "run",
+   "passed": 6,
+   "failed": 0,
+   "results": [
+    {
+     "case": "baseline",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "C-alone-score-applies",
+     "status": "ok",
+     "totals": {
+      "point-p1": 900
+     }
+    },
+    {
+     "case": "A-then-B-blocked",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "A-then-C-score-suppressed",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "C-then-A-score-retracted",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "B-then-A",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-points.json",
+   "project": "engine/fixture-points.json",
+   "driver": "run",
+   "passed": 4,
+   "failed": 0,
+   "results": [
+    {
+     "case": "baseline",
+     "status": "ok",
+     "totals": {
+      "point-free": 100,
+      "point-hard": 100
+     }
+    },
+    {
+     "case": "no-belowZeroNotAllowed-total-goes-negative",
+     "status": "ok",
+     "totals": {
+      "point-free": -50,
+      "point-hard": 100
+     }
+    },
+    {
+     "case": "belowZeroNotAllowed-choice-still-looks-enabled",
+     "status": "ok",
+     "totals": {
+      "point-free": 100,
+      "point-hard": 100
+     }
+    },
+    {
+     "case": "belowZeroNotAllowed-exact-spend-is-allowed",
+     "status": "ok",
+     "totals": {
+      "point-free": 100,
+      "point-hard": 0
+     }
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-stipend.json",
+   "project": "engine/fixture-stipend.json",
+   "driver": "run",
+   "passed": 6,
+   "failed": 0,
+   "results": [
+    {
+     "case": "baseline",
+     "status": "ok",
+     "totals": {
+      "point-main": 1000,
+      "point-stip": 600
+     }
+    },
+    {
+     "case": "under-stipend",
+     "status": "ok",
+     "totals": {
+      "point-main": 1000,
+      "point-stip": 100
+     }
+    },
+    {
+     "case": "overspend-200",
+     "status": "ok",
+     "totals": {
+      "point-main": 700,
+      "point-stip": -300
+     }
+    },
+    {
+     "case": "overspend-then-deselect",
+     "status": "ok",
+     "totals": {
+      "point-main": 900,
+      "point-stip": -100
+     }
+    },
+    {
+     "case": "section-still-selectable-when-exhausted",
+     "status": "ok",
+     "totals": {
+      "point-main": 900,
+      "point-stip": -100
+     }
+    },
+    {
+     "case": "main-and-stipend-combine",
+     "status": "ok",
+     "totals": {
+      "point-main": 800,
+      "point-stip": -100
+     }
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-vis.json",
+   "project": "engine/fixture-vis-show.json",
+   "driver": "run",
+   "passed": 2,
+   "failed": 0,
+   "results": [
+    {
+     "case": "gated-before",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "gated-after",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-vis.json",
+   "project": "engine/fixture-vis-noshow.json",
+   "driver": "run",
+   "passed": 2,
+   "failed": 0,
+   "results": [
+    {
+     "case": "gated-before",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "gated-after",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-vis-hidden.json",
+   "project": "engine/fixture-vis-hidden.json",
+   "driver": "run",
+   "passed": 2,
+   "failed": 0,
+   "results": [
+    {
+     "case": "gated-before-reqFilterVisibleIsOn",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "gated-after",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-groupcap.json",
+   "project": "engine/fixture-groupcap.json",
+   "driver": "run",
+   "passed": 4,
+   "failed": 0,
+   "results": [
+    {
+     "case": "baseline-all-enabled",
+     "status": "ok",
+     "totals": {
+      "point-p1": 100
+     }
+    },
+    {
+     "case": "one-selected",
+     "status": "ok",
+     "totals": {
+      "point-p1": 99
+     }
+    },
+    {
+     "case": "at-cap-others-still-look-enabled",
+     "status": "ok",
+     "totals": {
+      "point-p1": 98
+     }
+    },
+    {
+     "case": "selecting-a-third-swaps-out-the-oldest",
+     "status": "ok",
+     "totals": {
+      "point-p1": 98
+     }
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-groupcap-k.json",
+   "project": "engine/fixture-groupcap-k1.json",
+   "driver": "run",
+   "passed": 1,
+   "failed": 0,
+   "results": [
+    {
+     "case": "selNum-k-caps-the-group-at-exactly-k",
+     "status": "ok",
+     "totals": {
+      "point-p1": 99
+     }
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-groupcap-k.json",
+   "project": "engine/fixture-groupcap-k2.json",
+   "driver": "run",
+   "passed": 1,
+   "failed": 0,
+   "results": [
+    {
+     "case": "selNum-k-caps-the-group-at-exactly-k",
+     "status": "ok",
+     "totals": {
+      "point-p1": 98
+     }
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-groupcap-k.json",
+   "project": "engine/fixture-groupcap-k3.json",
+   "driver": "run",
+   "passed": 1,
+   "failed": 0,
+   "results": [
+    {
+     "case": "selNum-k-caps-the-group-at-exactly-k",
+     "status": "ok",
+     "totals": {
+      "point-p1": 97
+     }
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-rowcap.json",
+   "project": "engine/fixture-rowcap.json",
+   "driver": "run",
+   "passed": 3,
+   "failed": 0,
+   "results": [
+    {
+     "case": "one-pick",
+     "status": "ok",
+     "totals": {
+      "point-p1": 990
+     }
+    },
+    {
+     "case": "second-pick-swaps-the-first-out",
+     "status": "ok",
+     "totals": {
+      "point-p1": 980
+     }
+    },
+    {
+     "case": "free-score-zero",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-freedisplay.json",
+   "project": "engine/fixture-freedisplay.json",
+   "driver": "run",
+   "passed": 1,
+   "failed": 0,
+   "results": [
+    {
+     "case": "zero-scores-and-hidden-scores-still-count-correctly",
+     "status": "ok",
+     "totals": {
+      "point-p1": 950
+     }
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-free100.json",
+   "project": "engine/fixture-free100.json",
+   "driver": "run",
+   "passed": 11,
+   "failed": 1,
+   "results": [
+    {
+     "case": "v1-control-hidden-autoactive-companion-applies",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "v2-gated-companion-off-when-discounter-unselected",
+     "status": "ok",
+     "totals": {
+      "point-p1": 900
+     }
+    },
+    {
+     "case": "v2-gated-companion-on-with-discounter",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "v2-200-is-halved",
+     "status": "ok",
+     "totals": {
+      "point-p1": 900
+     }
+    },
+    {
+     "case": "v2-deselect-restores",
+     "status": "ok",
+     "totals": {
+      "point-p1": 900
+     }
+    },
+    {
+     "case": "v3-activateOtherChoice-hidden",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "v4-visible-gated-companion-off",
+     "status": "ok",
+     "totals": {
+      "point-p1": 900
+     }
+    },
+    {
+     "case": "v4-visible-gated-companion-on",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "v5-row-gated-companion-off",
+     "status": "mismatch",
+     "mismatches": [
+      "totals[point-p1]: got 1000, want 900"
+     ],
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "v5-row-gated-companion-on",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "v6-two-pairs-100-free",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "v6-two-pairs-200-half",
+     "status": "ok",
+     "totals": {
+      "point-p1": 900
+     }
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-freelabel.json",
+   "project": "engine/fixture-freelabel.json",
+   "driver": "run",
+   "passed": 12,
+   "failed": 0,
+   "results": [
+    {
+     "case": "FL-new100-undiscounted-costs-100",
+     "status": "ok",
+     "totals": {
+      "point-p1": 900
+     }
+    },
+    {
+     "case": "FL-new100-freed-by-one-discounter",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "FL-new100-freed-target-selected-first",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "FL-new100-still-free-with-two-discounters",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "FL-deselecting-the-discounter-restores-100",
+     "status": "ok",
+     "totals": {
+      "point-p1": 900
+     }
+    },
+    {
+     "case": "FL-deselecting-one-of-two-keeps-it-free",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "FL-new50-undiscounted-costs-50",
+     "status": "ok",
+     "totals": {
+      "point-p1": 950
+     }
+    },
+    {
+     "case": "FL-new50-freed",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "FL-plain-200-halved",
+     "status": "ok",
+     "totals": {
+      "point-p1": 900
+     }
+    },
+    {
+     "case": "FL-old100-freed-control",
+     "status": "ok",
+     "totals": {
+      "point-p1": 1000
+     }
+    },
+    {
+     "case": "FL-outside-line-unaffected",
+     "status": "ok",
+     "totals": {
+      "point-p1": 900
+     }
+    },
+    {
+     "case": "FL-all-new-lines-undiscounted",
+     "status": "ok",
+     "totals": {
+      "point-p1": 650
+     }
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-addons.json",
+   "project": "engine/fixture-addons.json",
+   "driver": "ms",
+   "passed": 16,
+   "failed": 0,
+   "results": [
+    {
+     "case": "baseline",
+     "status": "ok"
+    },
+    {
+     "case": "hidden-addon-appears-when-parent-selected",
+     "status": "ok"
+    },
+    {
+     "case": "showAddon-keeps-an-unmet-tier-visible-and-disabled",
+     "status": "ok"
+    },
+    {
+     "case": "addon-tier2-costs-its-increment",
+     "status": "ok"
+    },
+    {
+     "case": "addon-tier3-needs-tier2",
+     "status": "ok"
+    },
+    {
+     "case": "deselecting-parent-removes-addon-cost",
+     "status": "ok"
+    },
+    {
+     "case": "deselecting-tier2-unwinds-tier3",
+     "status": "ok"
+    },
+    {
+     "case": "selecting-an-addon-also-selects-its-parent",
+     "status": "ok"
+    },
+    {
+     "case": "non-selectable-addon-score-does-not-apply",
+     "status": "ok"
+    },
+    {
+     "case": "row-discounter-does-NOT-reach-addons",
+     "status": "ok"
+    },
+    {
+     "case": "row-discounter-does-NOT-reach-tier3-either",
+     "status": "ok"
+    },
+    {
+     "case": "addon-id-in-discountChoices-halves-the-addon",
+     "status": "ok"
+    },
+    {
+     "case": "assignment-discounter-frees-parent-and-addon-by-id",
+     "status": "ok"
+    },
+    {
+     "case": "assignment-discounter-by-row-frees-only-the-parent",
+     "status": "ok"
+    },
+    {
+     "case": "isNotDiscountable-on-an-addon-score-is-honoured",
+     "status": "ok"
+    },
+    {
+     "case": "isNotDiscountable-on-an-addon-blocks-assignment-too",
+     "status": "ok"
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-stipend2.json",
+   "project": "engine/fixture-stipend2.json",
+   "driver": "ms",
+   "passed": 12,
+   "failed": 0,
+   "results": [
+    {
+     "case": "closed-sections-hide-every-stipend",
+     "status": "ok"
+    },
+    {
+     "case": "opening-a-section-shows-only-its-stipend",
+     "status": "ok"
+    },
+    {
+     "case": "closing-the-section-hides-the-stipend-again",
+     "status": "ok"
+    },
+    {
+     "case": "or-gated-bar-shows-for-either-menu-entry",
+     "status": "ok"
+    },
+    {
+     "case": "or-gated-bar-hidden-again-when-both-are-closed",
+     "status": "ok"
+    },
+    {
+     "case": "A-under-stipend-costs-no-main",
+     "status": "ok"
+    },
+    {
+     "case": "A-overspend-subtracts-from-main",
+     "status": "ok"
+    },
+    {
+     "case": "A-overspend-refunded-on-deselect",
+     "status": "ok"
+    },
+    {
+     "case": "B-under-stipend-costs-no-main",
+     "status": "ok"
+    },
+    {
+     "case": "B-overspend-subtracts-from-main",
+     "status": "ok"
+    },
+    {
+     "case": "B-overspend-refunded-on-deselect",
+     "status": "ok"
+    },
+    {
+     "case": "stipend-arithmetic-runs-with-the-section-closed",
+     "status": "ok"
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-origincap.json",
+   "project": "engine/fixture-origincap.json",
+   "driver": "ms",
+   "passed": 10,
+   "failed": 0,
+   "results": [
+    {
+     "case": "A-one-origin-is-fine",
+     "status": "ok"
+    },
+    {
+     "case": "A-second-origin-swaps-the-first-out",
+     "status": "ok"
+    },
+    {
+     "case": "A-twisting-paths-allows-two",
+     "status": "ok"
+    },
+    {
+     "case": "A-a-third-origin-swaps-the-oldest",
+     "status": "ok"
+    },
+    {
+     "case": "A-dropping-twisting-paths-drops-an-origin",
+     "status": "ok"
+    },
+    {
+     "case": "B-one-origin-is-fine",
+     "status": "ok"
+    },
+    {
+     "case": "B-second-origin-swaps-the-first-out",
+     "status": "ok"
+    },
+    {
+     "case": "B-twisting-paths-allows-two",
+     "status": "ok"
+    },
+    {
+     "case": "B-a-third-origin-swaps-the-oldest",
+     "status": "ok"
+    },
+    {
+     "case": "C-control-flat-cap-of-one",
+     "status": "ok"
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-stipend3.json",
+   "project": "engine/fixture-stipend3.json",
+   "driver": "ms",
+   "passed": 10,
+   "failed": 0,
+   "results": [
+    {
+     "case": "nothing-spent-shows-the-full-stipend",
+     "status": "ok"
+    },
+    {
+     "case": "spending-200-leaves-400",
+     "status": "ok"
+    },
+    {
+     "case": "spending-700-stops-the-stipend-at-zero-and-charges-cp",
+     "status": "ok"
+    },
+    {
+     "case": "deselect-restores-both",
+     "status": "ok"
+    },
+    {
+     "case": "deselect-the-other-one-restores-both",
+     "status": "ok"
+    },
+    {
+     "case": "a-cp-choice-is-unaffected",
+     "status": "ok"
+    },
+    {
+     "case": "exactly-600-spent-is-zero-and-no-cp",
+     "status": "ok"
+    },
+    {
+     "case": "cost-label-has-no-minus-sign",
+     "status": "ok"
+    },
+    {
+     "case": "gain-label-has-no-plus-sign",
+     "status": "ok"
+    },
+    {
+     "case": "hidden-spent-pool-is-not-in-the-bar",
+     "status": "ok"
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-msaddon.json",
+   "project": "engine/fixture-msaddon.json",
+   "driver": "ms",
+   "passed": 12,
+   "failed": 0,
+   "results": [
+    {
+     "case": "addon-hidden-until-the-parent-is-selected",
+     "status": "ok"
+    },
+    {
+     "case": "parent-alone-costs-400",
+     "status": "ok"
+    },
+    {
+     "case": "label-before-any-tick-is-the-first-price",
+     "status": "ok"
+    },
+    {
+     "case": "tick1-charges-200",
+     "status": "ok"
+    },
+    {
+     "case": "tick2-charges-400",
+     "status": "ok"
+    },
+    {
+     "case": "tick3-charges-600",
+     "status": "ok"
+    },
+    {
+     "case": "tick4-charges-800",
+     "status": "ok"
+    },
+    {
+     "case": "label-after-one-tick",
+     "status": "ok"
+    },
+    {
+     "case": "label-at-the-cap",
+     "status": "ok"
+    },
+    {
+     "case": "the-cap-holds",
+     "status": "ok"
+    },
+    {
+     "case": "minus-refunds-symmetrically",
+     "status": "ok"
+    },
+    {
+     "case": "deselecting-the-parent-clears-the-rider",
+     "status": "ok"
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-msprice.json",
+   "project": "engine/fixture-msprice.json",
+   "driver": "ms",
+   "passed": 75,
+   "failed": 1,
+   "results": [
+    {
+     "case": "A-owner-shape-tick1-charges-nothing",
+     "status": "ok"
+    },
+    {
+     "case": "A-owner-shape-tick2-charges-nothing",
+     "status": "ok"
+    },
+    {
+     "case": "A-owner-shape-tick3-charges-nothing",
+     "status": "ok"
+    },
+    {
+     "case": "A-owner-shape-tick4-charges-nothing",
+     "status": "ok"
+    },
+    {
+     "case": "A-owner-shape-tick5-charges-nothing",
+     "status": "ok"
+    },
+    {
+     "case": "B-host-in-a-visible-row-also-charges-nothing",
+     "status": "ok"
+    },
+    {
+     "case": "C-no-display-scores-tick1",
+     "status": "ok"
+    },
+    {
+     "case": "C-no-display-scores-tick2",
+     "status": "ok"
+    },
+    {
+     "case": "C-no-display-scores-tick3",
+     "status": "ok"
+    },
+    {
+     "case": "C-no-display-scores-tick4",
+     "status": "ok"
+    },
+    {
+     "case": "C-no-display-scores-tick5",
+     "status": "ok"
+    },
+    {
+     "case": "C-refund-back-to-zero",
+     "status": "ok"
+    },
+    {
+     "case": "C-refund-one-tick-returns-to-the-lower-bracket",
+     "status": "ok"
+    },
+    {
+     "case": "D-brackets-on-the-counter-overcharge",
+     "status": "ok"
+    },
+    {
+     "case": "G-display-on-a-real-pool-tick1",
+     "status": "ok"
+    },
+    {
+     "case": "G-display-on-a-real-pool-tick2",
+     "status": "ok"
+    },
+    {
+     "case": "G-display-on-a-real-pool-tick3",
+     "status": "ok"
+    },
+    {
+     "case": "G-display-on-a-real-pool-tick4",
+     "status": "ok"
+    },
+    {
+     "case": "G-display-on-a-real-pool-tick5",
+     "status": "ok"
+    },
+    {
+     "case": "G-display-refunds-symmetrically",
+     "status": "ok"
+    },
+    {
+     "case": "G-labels-switch-at-each-tick-1",
+     "status": "ok"
+    },
+    {
+     "case": "G-labels-switch-at-each-tick-3",
+     "status": "ok"
+    },
+    {
+     "case": "G-labels-switch-at-each-tick-5",
+     "status": "ok"
+    },
+    {
+     "case": "F-count-pool-brackets-tick1",
+     "status": "ok"
+    },
+    {
+     "case": "F-count-pool-brackets-tick2",
+     "status": "ok"
+    },
+    {
+     "case": "F-count-pool-brackets-tick3",
+     "status": "ok"
+    },
+    {
+     "case": "F-count-pool-brackets-tick4",
+     "status": "ok"
+    },
+    {
+     "case": "F-count-pool-brackets-tick5",
+     "status": "ok"
+    },
+    {
+     "case": "F-count-pool-refunds",
+     "status": "ok"
+    },
+    {
+     "case": "H-blank-id-display-plus-count-pool-tick1",
+     "status": "ok"
+    },
+    {
+     "case": "H-blank-id-display-plus-count-pool-tick2",
+     "status": "ok"
+    },
+    {
+     "case": "H-blank-id-display-plus-count-pool-tick3",
+     "status": "ok"
+    },
+    {
+     "case": "H-blank-id-display-plus-count-pool-tick4",
+     "status": "ok"
+    },
+    {
+     "case": "H-blank-id-display-plus-count-pool-tick5",
+     "status": "ok"
+    },
+    {
+     "case": "H-blank-id-display-labels-render",
+     "status": "ok"
+    },
+    {
+     "case": "E-undiscounted-tier1-is-free",
+     "status": "ok"
+    },
+    {
+     "case": "E-undiscounted-tick1",
+     "status": "ok"
+    },
+    {
+     "case": "E-undiscounted-tick2",
+     "status": "ok"
+    },
+    {
+     "case": "E-undiscounted-tick3",
+     "status": "ok"
+    },
+    {
+     "case": "E-undiscounted-tick4",
+     "status": "ok"
+    },
+    {
+     "case": "E-undiscounted-tick5",
+     "status": "ok"
+    },
+    {
+     "case": "E-discounted-tick1",
+     "status": "ok"
+    },
+    {
+     "case": "E-discounted-tick2",
+     "status": "ok"
+    },
+    {
+     "case": "E-discounted-tick3",
+     "status": "ok"
+    },
+    {
+     "case": "E-discounted-tick4",
+     "status": "ok"
+    },
+    {
+     "case": "E-discounted-tick5",
+     "status": "ok"
+    },
+    {
+     "case": "E-discount-via-the-other-or-branch",
+     "status": "ok"
+    },
+    {
+     "case": "E-helper-is-inert-while-no-discounter-is-selected",
+     "status": "ok"
+    },
+    {
+     "case": "E-helper-stops-when-the-discounter-is-dropped",
+     "status": "ok"
+    },
+    {
+     "case": "E-plain-choice-discounted-by-group",
+     "status": "ok"
+    },
+    {
+     "case": "E-plain-choice-halved-by-group",
+     "status": "ok"
+    },
+    {
+     "case": "E-addon-parent-freed-by-group-100",
+     "status": "ok"
+    },
+    {
+     "case": "E-addon-freed-by-group-100",
+     "status": "ok"
+    },
+    {
+     "case": "E-addon-undiscounted-costs-full",
+     "status": "ok"
+    },
+    {
+     "case": "J-100-undiscounted",
+     "status": "ok"
+    },
+    {
+     "case": "J-100-freed-by-one-discounter",
+     "status": "ok"
+    },
+    {
+     "case": "J-100-freed-target-selected-first",
+     "status": "ok"
+    },
+    {
+     "case": "J-100-still-free-with-two-discounters",
+     "status": "ok"
+    },
+    {
+     "case": "J-deselecting-the-discounter-restores-100",
+     "status": "ok"
+    },
+    {
+     "case": "J-200-undiscounted",
+     "status": "ok"
+    },
+    {
+     "case": "J-200-halved",
+     "status": "ok"
+    },
+    {
+     "case": "J-50-undiscounted",
+     "status": "ok"
+    },
+    {
+     "case": "J-50-freed",
+     "status": "ok"
+    },
+    {
+     "case": "J-addon-undiscounted",
+     "status": "ok"
+    },
+    {
+     "case": "J-addon-freed-parent-halved",
+     "status": "mismatch",
+     "mismatches": [
+      "totals[point-j]: got 2850, want 2900"
+     ],
+     "totals": {
+      "point-a": 1000,
+      "point-b": 1000,
+      "point-c": 1000,
+      "point-d": 1000,
+      "point-e": 2000,
+      "point-f": 1000,
+      "point-fc": 0,
+      "point-g": 1000,
+      "point-h": 1000,
+      "point-hc": 0,
+      "point-j": 2850
+     }
+    },
+    {
+     "case": "J-counter-undiscounted-tick1",
+     "status": "ok"
+    },
+    {
+     "case": "J-counter-undiscounted-tick2",
+     "status": "ok"
+    },
+    {
+     "case": "J-counter-undiscounted-tick3",
+     "status": "ok"
+    },
+    {
+     "case": "J-counter-undiscounted-tick4",
+     "status": "ok"
+    },
+    {
+     "case": "J-counter-undiscounted-tick5",
+     "status": "ok"
+    },
+    {
+     "case": "J-counter-discounted-tick1",
+     "status": "ok"
+    },
+    {
+     "case": "J-counter-discounted-tick2",
+     "status": "ok"
+    },
+    {
+     "case": "J-counter-discounted-tick3",
+     "status": "ok"
+    },
+    {
+     "case": "J-counter-discounted-tick4",
+     "status": "ok"
+    },
+    {
+     "case": "J-counter-discounted-tick5",
+     "status": "ok"
+    },
+    {
+     "case": "J-counter-refunds-to-zero",
+     "status": "ok"
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-multi.json",
+   "project": "engine/fixture-multi.json",
+   "driver": "ms",
+   "passed": 8,
+   "failed": 0,
+   "results": [
+    {
+     "case": "plus-0",
+     "status": "ok"
+    },
+    {
+     "case": "plus-1",
+     "status": "ok"
+    },
+    {
+     "case": "plus-2",
+     "status": "ok"
+    },
+    {
+     "case": "plus-3",
+     "status": "ok"
+    },
+    {
+     "case": "plus-4",
+     "status": "ok"
+    },
+    {
+     "case": "plus-5",
+     "status": "ok"
+    },
+    {
+     "case": "plus-5-minus-1",
+     "status": "ok"
+    },
+    {
+     "case": "plus-5-minus-2",
+     "status": "ok"
+    }
+   ]
+  },
+  {
+   "cases": "engine/cases-multitier.json",
+   "project": "engine/fixture-multitier.json",
+   "driver": "ms",
+   "passed": 14,
+   "failed": 0,
+   "results": [
+    {
+     "case": "self-plus-1",
+     "status": "ok"
+    },
+    {
+     "case": "self-plus-2",
+     "status": "ok"
+    },
+    {
+     "case": "self-plus-3",
+     "status": "ok"
+    },
+    {
+     "case": "self-plus-4",
+     "status": "ok"
+    },
+    {
+     "case": "host-plus-1",
+     "status": "ok"
+    },
+    {
+     "case": "host-plus-2",
+     "status": "ok"
+    },
+    {
+     "case": "host-plus-3",
+     "status": "ok"
+    },
+    {
+     "case": "host-plus-4",
+     "status": "ok"
+    },
+    {
+     "case": "host-plus-4-minus-1",
+     "status": "ok"
+    },
+    {
+     "case": "host-plus-4-minus-2",
+     "status": "ok"
+    },
+    {
+     "case": "mul-plus-1",
+     "status": "ok"
+    },
+    {
+     "case": "mul-plus-2",
+     "status": "ok"
+    },
+    {
+     "case": "mul-plus-3",
+     "status": "ok"
+    },
+    {
+     "case": "mul-plus-4",
+     "status": "ok"
+    }
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "check": "verify_selectors.py",
+   "status": "ok",
+   "exit": 0,
+   "output_tail": [
+    "########## D. second point type with isNotShownPointBar  (multi-point-type.json) ##########",
+    "APP_READY_JS satisfied after 2.32s",
+    "totals: {'point-kaz2': 0, 'point-zzz9': 0}  bar spans: ['0']",
+    "MULTI POINT TYPE OK",
+    "",
+    "ALL CHECKS PASSED"
+   ]
+  },
+  {
+   "check": "verify_settle.py",
+   "status": "ok",
+   "exit": 0,
+   "output_tail": [
+    "SETTLE CHECK PASSED: 3 cases match fixtures/expr-reflow-settle-results.json with a 500ms settle before each read"
+   ]
+  },
+  {
+   "check": "verify_roundtrip.py",
+   "status": "ok",
+   "exit": 0,
+   "output_tail": [
+    "A. identity round-trip of demo-project.json: CLEAN (raw diffs before normalization: 30)",
+    "B. corrupted title vs pristine original: DIRTY as required -> $.rows[0].objects[0].title: '<p>Choice A</p>' != '<p>CORRUPTED TITLE</p>'",
+    "C. normalize_export is surgical: user-set and unexpected addonJustify still diff",
+    "D. 2.10.x allowances are surgical: version restamp, hideRowMenu, numMultipleTimesMinus",
+    "E. 2.11.0 requirement migration allowance is surgical: reqPoints, operator, cmpType",
+    "ALL ROUND-TRIP CHECKS PASSED"
+   ]
+  }
+ ],
+ "summary": {
+  "case_files": 24,
+  "runs": 27,
+  "cases": 244,
+  "passed": 242,
+  "failed": 2,
+  "checks_passed": 3,
+  "checks_failed": 0
+ }
+}

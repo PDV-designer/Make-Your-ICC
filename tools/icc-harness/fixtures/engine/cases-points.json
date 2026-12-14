@@ -1,0 +1,11 @@
+{"cases":[
+ {"name":"baseline","actions":[],"expect":{"totals":{"point-free":100,"point-hard":100}}},
+ {"name":"no-belowZeroNotAllowed-total-goes-negative","actions":[{"select":"choice-over-free"}],
+  "expect":{"totals":{"point-free":-50},"choices":{"choice-over-free":{"selected":true,"enabled":true}}}},
+ {"name":"belowZeroNotAllowed-choice-still-looks-enabled","actions":[],
+  "comment":"the guard is NOT the enabled/disabled class; see the --select probe in engine-notes.md",
+  "expect":{"choices":{"choice-over-hard":{"enabled":true,"visible":true},
+                       "choice-ok-hard":{"enabled":true,"visible":true}}}},
+ {"name":"belowZeroNotAllowed-exact-spend-is-allowed","actions":[{"select":"choice-ok-hard"}],
+  "expect":{"totals":{"point-hard":0},"choices":{"choice-ok-hard":{"selected":true}}}}
+]}

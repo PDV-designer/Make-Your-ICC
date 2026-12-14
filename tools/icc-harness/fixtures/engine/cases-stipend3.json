@@ -1,0 +1,189 @@
+{
+ "_note": "Clamped stipend + sign-free labels. Run from ICCPlus/tools/icc-harness: uv run python <engine>/run_ms.py <engine>/fixture-stipend3.json --cases <engine>/cases-stipend3.json",
+ "cases": [
+  {
+   "name": "nothing-spent-shows-the-full-stipend",
+   "actions": [],
+   "expect": {
+    "totals": {
+     "point-stip": 600,
+     "point-cp": 1000,
+     "point-spent": 0
+    }
+   }
+  },
+  {
+   "name": "spending-200-leaves-400",
+   "actions": [
+    {
+     "select": "choice-a"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-stip": 400,
+     "point-cp": 1000,
+     "point-spent": -200
+    }
+   }
+  },
+  {
+   "name": "spending-700-stops-the-stipend-at-zero-and-charges-cp",
+   "actions": [
+    {
+     "select": "choice-a"
+    },
+    {
+     "select": "choice-b"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-stip": 0,
+     "point-cp": 900,
+     "point-spent": -700
+    }
+   }
+  },
+  {
+   "name": "deselect-restores-both",
+   "actions": [
+    {
+     "select": "choice-a"
+    },
+    {
+     "select": "choice-b"
+    },
+    {
+     "deselect": "choice-b"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-stip": 400,
+     "point-cp": 1000
+    }
+   }
+  },
+  {
+   "name": "deselect-the-other-one-restores-both",
+   "actions": [
+    {
+     "select": "choice-a"
+    },
+    {
+     "select": "choice-b"
+    },
+    {
+     "deselect": "choice-a"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-stip": 100,
+     "point-cp": 1000
+    }
+   }
+  },
+  {
+   "name": "a-cp-choice-is-unaffected",
+   "actions": [
+    {
+     "select": "choice-a"
+    },
+    {
+     "select": "choice-b"
+    },
+    {
+     "select": "choice-c"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-stip": 0,
+     "point-cp": 800
+    }
+   }
+  },
+  {
+   "name": "exactly-600-spent-is-zero-and-no-cp",
+   "actions": [
+    {
+     "select": "choice-a"
+    },
+    {
+     "select": "choice-b"
+    },
+    {
+     "deselect": "choice-a"
+    },
+    {
+     "select": "choice-a"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-stip": 0,
+     "point-cp": 900
+    }
+   }
+  },
+  {
+   "name": "cost-label-has-no-minus-sign",
+   "actions": [
+    {
+     "select": "choice-a"
+    }
+   ],
+   "expect": {
+    "text_has": {
+     "choice-a": [
+      "200 EP"
+     ]
+    },
+    "text_lacks": {
+     "choice-a": [
+      "-200",
+      "+200"
+     ]
+    }
+   }
+  },
+  {
+   "name": "gain-label-has-no-plus-sign",
+   "actions": [
+    {
+     "select": "choice-d"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-cp": 1100
+    },
+    "text_has": {
+     "choice-d": [
+      "100 CP"
+     ]
+    },
+    "text_lacks": {
+     "choice-d": [
+      "+100",
+      "-100"
+     ]
+    }
+   }
+  },
+  {
+   "name": "hidden-spent-pool-is-not-in-the-bar",
+   "actions": [],
+   "expect": {
+    "bar_has": [
+     "EGO Stipend"
+    ],
+    "bar_lacks": [
+     "EGO spent"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "_note": "Multi-select ADDON with bracketed price labels. Run from ICCPlus/tools/icc-harness: uv run python <engine>/run_ms.py <engine>/fixture-msaddon.json --cases <engine>/cases-msaddon.json",
+ "cases": [
+  {
+   "name": "addon-hidden-until-the-parent-is-selected",
+   "actions": [],
+   "expect": {
+    "choices": {
+     "addon-rider": {
+      "visible": false
+     }
+    }
+   }
+  },
+  {
+   "name": "parent-alone-costs-400",
+   "actions": [
+    {
+     "select": "choice-parent"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-cp": 1600
+    },
+    "choices": {
+     "addon-rider": {
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "name": "label-before-any-tick-is-the-first-price",
+   "actions": [
+    {
+     "select": "choice-parent"
+    }
+   ],
+   "expect": {
+    "text_has": {
+     "addon-rider": [
+      "200 CP"
+     ]
+    },
+    "text_lacks": {
+     "addon-rider": [
+      " \u2192 "
+     ]
+    }
+   }
+  },
+  {
+   "name": "tick1-charges-200",
+   "actions": [
+    {
+     "select": "choice-parent"
+    },
+    {
+     "plus": "addon-rider"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-cp": 1400
+    },
+    "counter": {
+     "addon-rider": "1"
+    }
+   }
+  },
+  {
+   "name": "tick2-charges-400",
+   "actions": [
+    {
+     "select": "choice-parent"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "plus": "addon-rider"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-cp": 1200
+    },
+    "counter": {
+     "addon-rider": "2"
+    }
+   }
+  },
+  {
+   "name": "tick3-charges-600",
+   "actions": [
+    {
+     "select": "choice-parent"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "plus": "addon-rider"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-cp": 1000
+    },
+    "counter": {
+     "addon-rider": "3"
+    }
+   }
+  },
+  {
+   "name": "tick4-charges-800",
+   "actions": [
+    {
+     "select": "choice-parent"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "plus": "addon-rider"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-cp": 800
+    },
+    "counter": {
+     "addon-rider": "4"
+    }
+   }
+  },
+  {
+   "name": "label-after-one-tick",
+   "actions": [
+    {
+     "select": "choice-parent"
+    },
+    {
+     "plus": "addon-rider"
+    }
+   ],
+   "expect": {
+    "text_has": {
+     "addon-rider": [
+      "200 CP \u2192 400 CP"
+     ]
+    }
+   }
+  },
+  {
+   "name": "label-at-the-cap",
+   "actions": [
+    {
+     "select": "choice-parent"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "plus": "addon-rider"
+    }
+   ],
+   "expect": {
+    "text_has": {
+     "addon-rider": [
+      "800 CP"
+     ]
+    },
+    "text_lacks": {
+     "addon-rider": [
+      " \u2192 "
+     ]
+    }
+   }
+  },
+  {
+   "name": "the-cap-holds",
+   "actions": [
+    {
+     "select": "choice-parent"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "plus": "addon-rider"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-cp": 800
+    },
+    "counter": {
+     "addon-rider": "4"
+    }
+   }
+  },
+  {
+   "name": "minus-refunds-symmetrically",
+   "actions": [
+    {
+     "select": "choice-parent"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "minus": "addon-rider"
+    },
+    {
+     "minus": "addon-rider"
+    },
+    {
+     "minus": "addon-rider"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-cp": 1600
+    },
+    "counter": {
+     "addon-rider": "0"
+    }
+   }
+  },
+  {
+   "name": "deselecting-the-parent-clears-the-rider",
+   "actions": [
+    {
+     "select": "choice-parent"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "plus": "addon-rider"
+    },
+    {
+     "deselect": "choice-parent"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-cp": 2000
+    }
+   }
+  }
+ ]
+}

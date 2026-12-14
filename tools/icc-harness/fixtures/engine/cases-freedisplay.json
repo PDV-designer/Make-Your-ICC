@@ -1,0 +1,5 @@
+{"cases":[
+ {"name":"zero-scores-and-hidden-scores-still-count-correctly",
+  "actions":[{"select":"choice-f0"},{"select":"choice-f1"},{"select":"choice-f2"},{"select":"choice-f3"},{"select":"choice-f4"}],
+  "expect":{"totals":{"point-p1":950}}}
+]}

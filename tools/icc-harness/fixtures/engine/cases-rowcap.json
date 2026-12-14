@@ -1,0 +1,9 @@
+{"cases":[
+ {"name":"one-pick","actions":[{"select":"choice-o1"}],
+  "expect":{"totals":{"point-p1":990},"choices":{"choice-o1":{"selected":true},"choice-o2":{"enabled":true}}}},
+ {"name":"second-pick-swaps-the-first-out","actions":[{"select":"choice-o1"},{"select":"choice-o2"}],
+  "expect":{"totals":{"point-p1":980},
+            "choices":{"choice-o1":{"selected":false},"choice-o2":{"selected":true}}}},
+ {"name":"free-score-zero","actions":[{"select":"choice-free"}],
+  "expect":{"totals":{"point-p1":1000},"choices":{"choice-free":{"selected":true}}}}
+]}

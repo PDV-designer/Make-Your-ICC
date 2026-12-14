@@ -1,0 +1,14 @@
+{"cases":[
+ {"name":"baseline","actions":[],"expect":{"totals":{"point-main":1000,"point-stip":600}}},
+ {"name":"under-stipend","actions":[{"select":"choice-s200"},{"select":"choice-s300"}],
+  "expect":{"totals":{"point-main":1000,"point-stip":100}}},
+ {"name":"overspend-200","actions":[{"select":"choice-s400"},{"select":"choice-s400"},{"select":"choice-s200"},{"select":"choice-s300"},{"select":"choice-s400"}],
+  "expect":{"totals":{"point-stip":-300,"point-main":700}}},
+ {"name":"overspend-then-deselect","actions":[{"select":"choice-s400"},{"select":"choice-s300"},{"select":"choice-s200"},{"deselect":"choice-s200"}],
+  "expect":{"totals":{"point-stip":-100,"point-main":900}}},
+ {"name":"section-still-selectable-when-exhausted","actions":[{"select":"choice-s400"},{"select":"choice-s300"}],
+  "expect":{"totals":{"point-stip":-100,"point-main":900},
+            "choices":{"choice-s200":{"enabled":true,"visible":true}}}},
+ {"name":"main-and-stipend-combine","actions":[{"select":"choice-s400"},{"select":"choice-s300"},{"select":"choice-m100"}],
+  "expect":{"totals":{"point-stip":-100,"point-main":800}}}
+]}

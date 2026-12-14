@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "name": "no-action-starting-totals",
+      "actions": [],
+      "expect": {
+        "totals": {
+          "point-l97o": 1000,
+          "point-6yfc": 500
+        }
+      }
+    },
+    {
+      "name": "select-pulled-punches-cost-50",
+      "actions": [
+        { "select": "choice-cvsx" },
+        { "select": "choice-es4a" },
+        { "select": "choice-ea8c" }
+      ],
+      "expect": {
+        "totals": {
+          "point-l97o": 950,
+          "point-6yfc": 500
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "project": "/home/jkop/alt-code/ICCPlus/fixtures/demo-project.expr-signfix.json",
+  "results": [
+    {
+      "case": "toggle-churn",
+      "settle_ms": 500,
+      "trace": [
+        {
+          "after": null,
+          "totals": {
+            "point-kaz2": 0,
+            "point-cnt0": 0
+          }
+        },
+        {
+          "after": {
+            "select": "choice-fkr5"
+          },
+          "totals": {
+            "point-kaz2": 1,
+            "point-cnt0": 1
+          }
+        },
+        {
+          "after": {
+            "select": "choice-rkmj"
+          },
+          "totals": {
+            "point-kaz2": 2,
+            "point-cnt0": 2
+          }
+        },
+        {
+          "after": {
+            "select": "choice-z2xm"
+          },
+          "totals": {
+            "point-kaz2": 3,
+            "point-cnt0": 3
+          }
+        },
+        {
+          "after": {
+            "deselect": "choice-rkmj"
+          },
+          "totals": {
+            "point-kaz2": 1,
+            "point-cnt0": 2
+          }
+        },
+        {
+          "after": {
+            "select": "choice-rkmj"
+          },
+          "totals": {
+            "point-kaz2": 3,
+            "point-cnt0": 3
+          }
+        }
+      ]
+    },
+    {
+      "case": "overshoot-retreat",
+      "settle_ms": 500,
+      "trace": [
+        {
+          "after": null,
+          "totals": {
+            "point-kaz2": 0,
+            "point-cnt0": 0
+          }
+        },
+        {
+          "after": {
+            "select": "choice-fkr5"
+          },
+          "totals": {
+            "point-kaz2": 1,
+            "point-cnt0": 1
+          }
+        },
+        {
+          "after": {
+            "select": "choice-rkmj"
+          },
+          "totals": {
+            "point-kaz2": 2,
+            "point-cnt0": 2
+          }
+        },
+        {
+          "after": {
+            "select": "choice-z2xm"
+          },
+          "totals": {
+            "point-kaz2": 3,
+            "point-cnt0": 3
+          }
+        },
+        {
+          "after": {
+            "select": "choice-d3kr"
+          },
+          "totals": {
+            "point-kaz2": 4,
+            "point-cnt0": 4
+          }
+        },
+        {
+          "after": {
+            "deselect": "choice-d3kr"
+          },
+          "totals": {
+            "point-kaz2": 3,
+            "point-cnt0": 3
+          }
+        }
+      ]
+    },
+    {
+      "case": "full-set",
+      "settle_ms": 500,
+      "trace": [
+        {
+          "after": null,
+          "totals": {
+            "point-kaz2": 0,
+            "point-cnt0": 0
+          }
+        },
+        {
+          "after": {
+            "select": "choice-fkr5"
+          },
+          "totals": {
+            "point-kaz2": 1,
+            "point-cnt0": 1
+          }
+        },
+        {
+          "after": {
+            "select": "choice-rkmj"
+          },
+          "totals": {
+            "point-kaz2": 2,
+            "point-cnt0": 2
+          }
+        },
+        {
+          "after": {
+            "select": "choice-z2xm"
+          },
+          "totals": {
+            "point-kaz2": 3,
+            "point-cnt0": 3
+          }
+        },
+        {
+          "after": {
+            "select": "choice-d3kr"
+          },
+          "totals": {
+            "point-kaz2": 4,
+            "point-cnt0": 4
+          }
+        }
+      ]
+    }
+  ]
+}

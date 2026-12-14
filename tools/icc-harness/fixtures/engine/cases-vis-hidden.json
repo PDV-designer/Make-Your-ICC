@@ -1,0 +1,9 @@
+{"cases":[
+ {"name":"gated-before-reqFilterVisibleIsOn",
+  "actions":[],
+  "expect":{"choices":{"choice-B":{"enabled":false,"visible":false},
+                       "choice-C":{"enabled":false,"visible":false}}}},
+ {"name":"gated-after","actions":[{"select":"choice-A"}],
+  "expect":{"choices":{"choice-B":{"enabled":true,"visible":true},
+                       "choice-C":{"enabled":true,"visible":true}}}}
+]}

@@ -1,0 +1,1568 @@
+{
+ "cases": [
+  {
+   "name": "A-owner-shape-tick1-charges-nothing",
+   "actions": [
+    {
+     "plus": "choice-a-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-a": 1000
+    },
+    "counter": {
+     "choice-a-ms": "1"
+    }
+   }
+  },
+  {
+   "name": "A-owner-shape-tick2-charges-nothing",
+   "actions": [
+    {
+     "plus": "choice-a-ms"
+    },
+    {
+     "plus": "choice-a-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-a": 1000
+    },
+    "counter": {
+     "choice-a-ms": "2"
+    }
+   }
+  },
+  {
+   "name": "A-owner-shape-tick3-charges-nothing",
+   "actions": [
+    {
+     "plus": "choice-a-ms"
+    },
+    {
+     "plus": "choice-a-ms"
+    },
+    {
+     "plus": "choice-a-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-a": 1000
+    },
+    "counter": {
+     "choice-a-ms": "3"
+    }
+   }
+  },
+  {
+   "name": "A-owner-shape-tick4-charges-nothing",
+   "actions": [
+    {
+     "plus": "choice-a-ms"
+    },
+    {
+     "plus": "choice-a-ms"
+    },
+    {
+     "plus": "choice-a-ms"
+    },
+    {
+     "plus": "choice-a-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-a": 1000
+    },
+    "counter": {
+     "choice-a-ms": "4"
+    }
+   }
+  },
+  {
+   "name": "A-owner-shape-tick5-charges-nothing",
+   "actions": [
+    {
+     "plus": "choice-a-ms"
+    },
+    {
+     "plus": "choice-a-ms"
+    },
+    {
+     "plus": "choice-a-ms"
+    },
+    {
+     "plus": "choice-a-ms"
+    },
+    {
+     "plus": "choice-a-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-a": 1000
+    },
+    "counter": {
+     "choice-a-ms": "5"
+    }
+   }
+  },
+  {
+   "name": "B-host-in-a-visible-row-also-charges-nothing",
+   "actions": [
+    {
+     "plus": "choice-b-ms"
+    },
+    {
+     "plus": "choice-b-ms"
+    },
+    {
+     "plus": "choice-b-ms"
+    },
+    {
+     "plus": "choice-b-ms"
+    },
+    {
+     "plus": "choice-b-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-b": 1000
+    }
+   }
+  },
+  {
+   "name": "C-no-display-scores-tick1",
+   "actions": [
+    {
+     "plus": "choice-c-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-c": 1000
+    }
+   }
+  },
+  {
+   "name": "C-no-display-scores-tick2",
+   "actions": [
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "plus": "choice-c-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-c": 900
+    }
+   }
+  },
+  {
+   "name": "C-no-display-scores-tick3",
+   "actions": [
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "plus": "choice-c-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-c": 800
+    }
+   }
+  },
+  {
+   "name": "C-no-display-scores-tick4",
+   "actions": [
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "plus": "choice-c-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-c": 600
+    }
+   }
+  },
+  {
+   "name": "C-no-display-scores-tick5",
+   "actions": [
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "plus": "choice-c-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-c": 400
+    }
+   }
+  },
+  {
+   "name": "C-refund-back-to-zero",
+   "actions": [
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "minus": "choice-c-ms"
+    },
+    {
+     "minus": "choice-c-ms"
+    },
+    {
+     "minus": "choice-c-ms"
+    },
+    {
+     "minus": "choice-c-ms"
+    },
+    {
+     "minus": "choice-c-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-c": 1000
+    },
+    "counter": {
+     "choice-c-ms": "0"
+    }
+   }
+  },
+  {
+   "name": "C-refund-one-tick-returns-to-the-lower-bracket",
+   "actions": [
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "plus": "choice-c-ms"
+    },
+    {
+     "minus": "choice-c-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-c": 600
+    }
+   }
+  },
+  {
+   "name": "D-brackets-on-the-counter-overcharge",
+   "actions": [
+    {
+     "plus": "choice-d-ms"
+    },
+    {
+     "plus": "choice-d-ms"
+    },
+    {
+     "plus": "choice-d-ms"
+    },
+    {
+     "plus": "choice-d-ms"
+    },
+    {
+     "plus": "choice-d-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-d": -300
+    }
+   }
+  },
+  {
+   "name": "G-display-on-a-real-pool-tick1",
+   "actions": [
+    {
+     "plus": "choice-g-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-g": 1000
+    }
+   }
+  },
+  {
+   "name": "G-display-on-a-real-pool-tick2",
+   "actions": [
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-g": 900
+    }
+   }
+  },
+  {
+   "name": "G-display-on-a-real-pool-tick3",
+   "actions": [
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-g": 800
+    }
+   }
+  },
+  {
+   "name": "G-display-on-a-real-pool-tick4",
+   "actions": [
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-g": 600
+    }
+   }
+  },
+  {
+   "name": "G-display-on-a-real-pool-tick5",
+   "actions": [
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-g": 400
+    }
+   }
+  },
+  {
+   "name": "G-display-refunds-symmetrically",
+   "actions": [
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "minus": "choice-g-ms"
+    },
+    {
+     "minus": "choice-g-ms"
+    },
+    {
+     "minus": "choice-g-ms"
+    },
+    {
+     "minus": "choice-g-ms"
+    },
+    {
+     "minus": "choice-g-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-g": 1000
+    }
+   }
+  },
+  {
+   "name": "G-labels-switch-at-each-tick-1",
+   "actions": [
+    {
+     "plus": "choice-g-ms"
+    }
+   ],
+   "expect": {
+    "text_has": {
+     "choice-g-ms": [
+      "Free"
+     ]
+    },
+    "text_lacks": {
+     "choice-g-ms": [
+      "100 -> 200"
+     ]
+    }
+   }
+  },
+  {
+   "name": "G-labels-switch-at-each-tick-3",
+   "actions": [
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    }
+   ],
+   "expect": {
+    "text_has": {
+     "choice-g-ms": [
+      "100 -> 200"
+     ]
+    },
+    "text_lacks": {
+     "choice-g-ms": [
+      "200 -> 400"
+     ]
+    }
+   }
+  },
+  {
+   "name": "G-labels-switch-at-each-tick-5",
+   "actions": [
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    },
+    {
+     "plus": "choice-g-ms"
+    }
+   ],
+   "expect": {
+    "text_has": {
+     "choice-g-ms": [
+      "400 -> 600"
+     ]
+    }
+   }
+  },
+  {
+   "name": "F-count-pool-brackets-tick1",
+   "actions": [
+    {
+     "plus": "choice-f-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-f": 1000,
+     "point-fc": 1
+    }
+   }
+  },
+  {
+   "name": "F-count-pool-brackets-tick2",
+   "actions": [
+    {
+     "plus": "choice-f-ms"
+    },
+    {
+     "plus": "choice-f-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-f": 900,
+     "point-fc": 2
+    }
+   }
+  },
+  {
+   "name": "F-count-pool-brackets-tick3",
+   "actions": [
+    {
+     "plus": "choice-f-ms"
+    },
+    {
+     "plus": "choice-f-ms"
+    },
+    {
+     "plus": "choice-f-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-f": 800,
+     "point-fc": 3
+    }
+   }
+  },
+  {
+   "name": "F-count-pool-brackets-tick4",
+   "actions": [
+    {
+     "plus": "choice-f-ms"
+    },
+    {
+     "plus": "choice-f-ms"
+    },
+    {
+     "plus": "choice-f-ms"
+    },
+    {
+     "plus": "choice-f-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-f": 600,
+     "point-fc": 4
+    }
+   }
+  },
+  {
+   "name": "F-count-pool-brackets-tick5",
+   "actions": [
+    {
+     "plus": "choice-f-ms"
+    },
+    {
+     "plus": "choice-f-ms"
+    },
+    {
+     "plus": "choice-f-ms"
+    },
+    {
+     "plus": "choice-f-ms"
+    },
+    {
+     "plus": "choice-f-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-f": 400,
+     "point-fc": 5
+    }
+   }
+  },
+  {
+   "name": "F-count-pool-refunds",
+   "actions": [
+    {
+     "plus": "choice-f-ms"
+    },
+    {
+     "plus": "choice-f-ms"
+    },
+    {
+     "plus": "choice-f-ms"
+    },
+    {
+     "plus": "choice-f-ms"
+    },
+    {
+     "plus": "choice-f-ms"
+    },
+    {
+     "minus": "choice-f-ms"
+    },
+    {
+     "minus": "choice-f-ms"
+    },
+    {
+     "minus": "choice-f-ms"
+    },
+    {
+     "minus": "choice-f-ms"
+    },
+    {
+     "minus": "choice-f-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-f": 1000,
+     "point-fc": 0
+    }
+   }
+  },
+  {
+   "name": "H-blank-id-display-plus-count-pool-tick1",
+   "actions": [
+    {
+     "plus": "choice-h-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-h": 1000
+    }
+   }
+  },
+  {
+   "name": "H-blank-id-display-plus-count-pool-tick2",
+   "actions": [
+    {
+     "plus": "choice-h-ms"
+    },
+    {
+     "plus": "choice-h-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-h": 900
+    }
+   }
+  },
+  {
+   "name": "H-blank-id-display-plus-count-pool-tick3",
+   "actions": [
+    {
+     "plus": "choice-h-ms"
+    },
+    {
+     "plus": "choice-h-ms"
+    },
+    {
+     "plus": "choice-h-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-h": 800
+    }
+   }
+  },
+  {
+   "name": "H-blank-id-display-plus-count-pool-tick4",
+   "actions": [
+    {
+     "plus": "choice-h-ms"
+    },
+    {
+     "plus": "choice-h-ms"
+    },
+    {
+     "plus": "choice-h-ms"
+    },
+    {
+     "plus": "choice-h-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-h": 600
+    }
+   }
+  },
+  {
+   "name": "H-blank-id-display-plus-count-pool-tick5",
+   "actions": [
+    {
+     "plus": "choice-h-ms"
+    },
+    {
+     "plus": "choice-h-ms"
+    },
+    {
+     "plus": "choice-h-ms"
+    },
+    {
+     "plus": "choice-h-ms"
+    },
+    {
+     "plus": "choice-h-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-h": 400
+    }
+   }
+  },
+  {
+   "name": "H-blank-id-display-labels-render",
+   "actions": [
+    {
+     "plus": "choice-h-ms"
+    },
+    {
+     "plus": "choice-h-ms"
+    },
+    {
+     "plus": "choice-h-ms"
+    }
+   ],
+   "expect": {
+    "text_has": {
+     "choice-h-ms": [
+      "100 -> 200"
+     ]
+    }
+   }
+  },
+  {
+   "name": "E-undiscounted-tier1-is-free",
+   "actions": [
+    {
+     "plus": "choice-e-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 2000
+    }
+   }
+  },
+  {
+   "name": "E-undiscounted-tick1",
+   "actions": [
+    {
+     "plus": "choice-e-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 2000
+    }
+   }
+  },
+  {
+   "name": "E-undiscounted-tick2",
+   "actions": [
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 1900
+    }
+   }
+  },
+  {
+   "name": "E-undiscounted-tick3",
+   "actions": [
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 1800
+    }
+   }
+  },
+  {
+   "name": "E-undiscounted-tick4",
+   "actions": [
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 1600
+    }
+   }
+  },
+  {
+   "name": "E-undiscounted-tick5",
+   "actions": [
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 1400
+    }
+   }
+  },
+  {
+   "name": "E-discounted-tick1",
+   "actions": [
+    {
+     "select": "choice-e-t1"
+    },
+    {
+     "plus": "choice-e-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 2000
+    }
+   }
+  },
+  {
+   "name": "E-discounted-tick2",
+   "actions": [
+    {
+     "select": "choice-e-t1"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 2000
+    }
+   }
+  },
+  {
+   "name": "E-discounted-tick3",
+   "actions": [
+    {
+     "select": "choice-e-t1"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 1900
+    }
+   }
+  },
+  {
+   "name": "E-discounted-tick4",
+   "actions": [
+    {
+     "select": "choice-e-t1"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 1800
+    }
+   }
+  },
+  {
+   "name": "E-discounted-tick5",
+   "actions": [
+    {
+     "select": "choice-e-t1"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 1700
+    }
+   }
+  },
+  {
+   "name": "E-discount-via-the-other-or-branch",
+   "actions": [
+    {
+     "select": "choice-e-t2"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 1900
+    }
+   }
+  },
+  {
+   "name": "E-helper-is-inert-while-no-discounter-is-selected",
+   "actions": [
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 1800
+    }
+   }
+  },
+  {
+   "name": "E-helper-stops-when-the-discounter-is-dropped",
+   "actions": [
+    {
+     "select": "choice-e-t1"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "plus": "choice-e-ms"
+    },
+    {
+     "deselect": "choice-e-t1"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 1800
+    }
+   }
+  },
+  {
+   "name": "E-plain-choice-discounted-by-group",
+   "actions": [
+    {
+     "select": "choice-e-plain"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 1800
+    }
+   }
+  },
+  {
+   "name": "E-plain-choice-halved-by-group",
+   "actions": [
+    {
+     "select": "choice-e-t1"
+    },
+    {
+     "select": "choice-e-plain"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 1900
+    }
+   }
+  },
+  {
+   "name": "E-addon-parent-freed-by-group-100",
+   "actions": [
+    {
+     "select": "choice-e-t1"
+    },
+    {
+     "select": "choice-e-par"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 2000
+    }
+   }
+  },
+  {
+   "name": "E-addon-freed-by-group-100",
+   "actions": [
+    {
+     "select": "choice-e-t1"
+    },
+    {
+     "select": "addon-e1"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 2000
+    }
+   }
+  },
+  {
+   "name": "E-addon-undiscounted-costs-full",
+   "actions": [
+    {
+     "select": "addon-e1"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-e": 1800
+    }
+   }
+  },
+  {
+   "name": "J-100-undiscounted",
+   "actions": [
+    {
+     "select": "choice-j-100"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 2900
+    }
+   }
+  },
+  {
+   "name": "J-100-freed-by-one-discounter",
+   "actions": [
+    {
+     "select": "choice-j-o1"
+    },
+    {
+     "select": "choice-j-100"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 3000
+    }
+   }
+  },
+  {
+   "name": "J-100-freed-target-selected-first",
+   "actions": [
+    {
+     "select": "choice-j-100"
+    },
+    {
+     "select": "choice-j-o1"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 3000
+    }
+   }
+  },
+  {
+   "name": "J-100-still-free-with-two-discounters",
+   "actions": [
+    {
+     "select": "choice-j-o1"
+    },
+    {
+     "select": "choice-j-o2"
+    },
+    {
+     "select": "choice-j-100"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 3000
+    }
+   }
+  },
+  {
+   "name": "J-deselecting-the-discounter-restores-100",
+   "actions": [
+    {
+     "select": "choice-j-o1"
+    },
+    {
+     "select": "choice-j-100"
+    },
+    {
+     "deselect": "choice-j-o1"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 2900
+    }
+   }
+  },
+  {
+   "name": "J-200-undiscounted",
+   "actions": [
+    {
+     "select": "choice-j-200"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 2800
+    }
+   }
+  },
+  {
+   "name": "J-200-halved",
+   "actions": [
+    {
+     "select": "choice-j-o1"
+    },
+    {
+     "select": "choice-j-200"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 2900
+    }
+   }
+  },
+  {
+   "name": "J-50-undiscounted",
+   "actions": [
+    {
+     "select": "choice-j-50"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 2950
+    }
+   }
+  },
+  {
+   "name": "J-50-freed",
+   "actions": [
+    {
+     "select": "choice-j-o1"
+    },
+    {
+     "select": "choice-j-50"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 3000
+    }
+   }
+  },
+  {
+   "name": "J-addon-undiscounted",
+   "actions": [
+    {
+     "select": "addon-j1"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 2700
+    }
+   }
+  },
+  {
+   "name": "J-addon-freed-parent-halved",
+   "actions": [
+    {
+     "select": "choice-j-o1"
+    },
+    {
+     "select": "addon-j1"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 2900
+    }
+   }
+  },
+  {
+   "name": "J-counter-undiscounted-tick1",
+   "actions": [
+    {
+     "plus": "choice-j-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 3000
+    }
+   }
+  },
+  {
+   "name": "J-counter-undiscounted-tick2",
+   "actions": [
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 2900
+    }
+   }
+  },
+  {
+   "name": "J-counter-undiscounted-tick3",
+   "actions": [
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 2800
+    }
+   }
+  },
+  {
+   "name": "J-counter-undiscounted-tick4",
+   "actions": [
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 2600
+    }
+   }
+  },
+  {
+   "name": "J-counter-undiscounted-tick5",
+   "actions": [
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 2400
+    }
+   }
+  },
+  {
+   "name": "J-counter-discounted-tick1",
+   "actions": [
+    {
+     "select": "choice-j-o1"
+    },
+    {
+     "plus": "choice-j-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 3000
+    }
+   }
+  },
+  {
+   "name": "J-counter-discounted-tick2",
+   "actions": [
+    {
+     "select": "choice-j-o1"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 3000
+    }
+   }
+  },
+  {
+   "name": "J-counter-discounted-tick3",
+   "actions": [
+    {
+     "select": "choice-j-o1"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 2900
+    }
+   }
+  },
+  {
+   "name": "J-counter-discounted-tick4",
+   "actions": [
+    {
+     "select": "choice-j-o1"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 2800
+    }
+   }
+  },
+  {
+   "name": "J-counter-discounted-tick5",
+   "actions": [
+    {
+     "select": "choice-j-o1"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 2700
+    }
+   }
+  },
+  {
+   "name": "J-counter-refunds-to-zero",
+   "actions": [
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "plus": "choice-j-ms"
+    },
+    {
+     "minus": "choice-j-ms"
+    },
+    {
+     "minus": "choice-j-ms"
+    },
+    {
+     "minus": "choice-j-ms"
+    },
+    {
+     "minus": "choice-j-ms"
+    },
+    {
+     "minus": "choice-j-ms"
+    }
+   ],
+   "expect": {
+    "totals": {
+     "point-j": 3000
+    }
+   }
+  }
+ ]
+}
