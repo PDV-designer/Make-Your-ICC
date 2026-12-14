@@ -1,10 +1,20 @@
 import { defineConfig } from 'vite'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { fileURLToPath, URL } from 'node:url'
+import { readFileSync } from 'node:fs'
 import legacy from '@vitejs/plugin-legacy'
+
+// The version lives in the root package.json and is injected as __APP_VERSION__.
+const appVersion: string = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf-8')).version
+if (!/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(appVersion)) {
+  throw new Error(`Root package.json version "${appVersion}" is not a valid X.Y.Z version.`)
+}
 
 // https://vite.dev/config/
 export default defineConfig({
+  define: {
+    __APP_VERSION__: JSON.stringify(appVersion),
+  },
   plugins: [
     svelte(),
     legacy({

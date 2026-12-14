@@ -1,7 +1,6 @@
 {
-  "name": "iccplus_viewer",
+  "name": "make-your-icc-viewer",
   "private": true,
-  "version": "2.11.4",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -29,6 +28,9 @@
   },
   "dependencies": {
     "@antv/expr": "^1.0.2",
+    "@material/dom": "^14.0.0",
+    "@material/select": "^14.0.0",
+    "@material/textfield": "^14.0.0",
     "@smui/button": "^9.0.6",
     "@smui/common": "^9.0.6",
     "@smui/dialog": "^9.0.6",

@@ -1,5 +1,5 @@
 {
-	"name": "iccplus_desktop",
+	"name": "make-your-icc-desktop",
 	"version": "2.11.4",
 	"main": "main.js",
 	"scripts": {
@@ -18,9 +18,9 @@
 		"electron-builder": "^26.18.0"
 	},
 	"keywords": [],
-	"author": "wahaha303",
-	"license": "ISC",
-	"description": "ICCPlus",
+	"author": "PDV",
+	"license": "MIT",
+	"description": "Make Your Interactive Choice Creator desktop app",
 	"dependencies": {
 		"dotenv": "^18.0.10",
 		"electron-context-menu": "^5.1.0",

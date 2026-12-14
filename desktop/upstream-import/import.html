@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Import</title>
+    <script src="../js/idb-transfer.js"></script>
+    <script>
+      // Called by upstream-import/index.js through executeJavaScript.
+      async function importFromBridge() {
+        const data = await window.upstreamImportBridge.getData();
+        await importAllIndexedDB(data);
+        return Object.keys(data || {}).length;
+      }
+    </script>
+  </head>
+  <body></body>
+</html>

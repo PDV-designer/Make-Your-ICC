@@ -1,86 +1,37 @@
-# Interactive CYOA Creator Plus
-![Chrome](https://img.shields.io/badge/Chrome-49%2B-blue?logo=google-chrome&logoColor=white)
-![Firefox](https://img.shields.io/badge/Firefox-45%2B-orange?logo=firefox-browser&logoColor=white)
-![Edge](https://custom-icon-badges.demolab.com/badge/Edge-15%2B-green?logo=edge-white&logoColor=white)
-![Safari](https://img.shields.io/badge/Safari-10%2B-lightgrey?logo=safari&logoColor=white)
+# Make Your Interactive Choice Creator
 
-Stable Version: [ICC Plus 2](https://hikawasisters.neocities.org/ICCPlus2/)<br><br>
+Make Your Interactive Choice Creator (Make Your ICC) is a tool for making and playing interactive CYOAs. It is a fork of [ICC Plus 2](https://github.com/wahaha303/ICC-Plus-Svelte) by Wahaha303, maintained by PDV. The fork starts from ICC Plus 2 v2.11.4.
 
-Legacy Version: [ICC Plus](https://hikawasisters.neocities.org/ICCPlus/)<br>
-<i>This version is no longer maintained.</i><br>
+Releases are published at https://github.com/PDV-designer/Make-Your-ICC/releases.
 
-## Framework Migration
-- Rebuilt the entire codebase and migrated from Vue 2.6.11 to Svelte 5.
-- Enhanced overall performance and responsiveness.
+## Repository layout
 
-## Save System
-- Added support for manual project saving via IndexedDB (Up to 99 save slots + 1 autosave slot).
+- `ICCPlus/` is the creator, a Svelte app built with Vite.
+- `ICCPlus_Viewer/` is the standalone viewer that people host their CYOAs with.
+- `desktop/` is the Electron desktop app.
+- `scripts/` holds repository checks for the version and for leftover upstream branding.
 
-## Dark Mode
-- Dark mode preference is now stored in IndexedDB.
+## Upstream
 
-## UI Renewal
-- Added button to insert new Row between existing ones.
-- Added button to add new Choice after the last one within Row.
-- Removed the Alternate Menu option.
+The git remote `upstream` is `wahaha303/ICC-Plus-Svelte`. Upstream releases are read for ideas and fixes, but they are not merged into this repository. Changes from upstream are ported by hand when they are wanted.
 
-## Point Type
-- Added option to choose between integer and floating-point values for points.
-- Added option to set custom icon for negative point values.
-- '<i>Id Needed to Show</i>' now also tracks variable IDs.
+## Version
 
-## Point Bar
-- When the number of points increases, the bar becomes scrollable instead of being compressed.
+The version is set in one place, the `version` field of the root `package.json`.
 
-## Backpack
-- Moved the enable/disable switch for build save/load to Global Settings.
-- Images are now preloaded automatically for download, even if not yet visible via scroll.
-- Fixed issue where image downloads were forcefully downscaled.
-- Fixed issue with segmented image downloads not working correctly.
-- Fixed issue where image downloads would fail in the Firefox browser.
+- The creator and viewer builds read it and show it as the app version.
+- `desktop/package.json` keeps a copy because electron-builder and the auto-updater read it there. Run `npm run version:sync` after changing the root version. The desktop build fails if the two disagree.
+- `npm run version:check -- vX.Y.Z` fails if the tag `vX.Y.Z` does not match the version. On GitHub Actions it reads the tag from `GITHUB_REF` when no tag is given. A release workflow should run it before building.
 
-## Manage Design
-- Separated the design management UI into dedicated dialog, instead of displaying it at the top of the page.
-- Added option to use box-shadow instead of drop-shadow.
-- Fixed issue where Border Radius values were applied at 10× the intended value.
+## Desktop app
 
-## Manage Features
-- Improved performance when opening various feature dialogs.
+The desktop app is named Make-Your-ICC (app ID `com.makeyouricc.app`). Its local server uses port 42017. ICC Plus 2 desktop uses port 42007, so both apps can run at the same time.
 
-## Global Settings
-- Organized settings into categorized groups.
-- Added option to move Row addition buttons into toolbar buttons.
-- Added option to set autosave interval.
-- Added option to disable image rendering in Edit Mode.
-- Added option to inject custom CSS directly into project.
-- Added option to import external CSS via URL for custom fonts (CORS support required — e.g., Neocities requires supporter account to enable CORS).
+Because the name is different, the desktop app keeps its data in a different folder from ICC Plus 2. On its first start, if it has no saved data and an ICC Plus 2 desktop install with saved data is found, it offers once to import that data. The ICC Plus 2 data is copied and is not changed.
 
-## BGM Player
-- Improved slider responsiveness.
-- YouTube API will no longer load if BGM is not used in CYOA (Prevents memory and data leaks).
+## Checks
 
-## Requirement
-- Global Requirements can now reference other Global Requirements.
-- '<i>Hide when Requirement is met</i>' now applies per requirement, not only when all are satisfied.
+Run these from the repository root. They need Node 22 and no installed packages.
 
-## Choice
-- Organized Choice functions into categories.
-- Added option for Addons to ignore Image Template Left/Right of Choice.
-- Added option to enable slider support when using Multiple Select.
-- Added option to specify Rows for applying discount.
-- Added option to force-show all Addons, ignoring requirements.
-- Added option to change Image Template per Row/Choice/Group.
-- Added option to change Choice Per Row per Row/Choice/Group.
-- Added option to set Fade-in times for screen transitions.
-- Choice selection is delayed, and the cursor is automatically hidden until the fade-in completes.
-- Fixed issue where overlapping change image/background function would erase default values upon cancel.
-- Fixed issue where point requirements triggered by selecting choice were not properly applied.
-
-## Viewer
-- Separated the build save feature into its own dialog.
-- Builds are now saved per CYOA link.
-- Added autosave for builds.
-- Added option to adjust Choices per Row for screens between 960px and 1280px.
-- Added option to allow deselecting choices in the backpack.
-- Displayed the viewer version used for the current CYOA.
- 
+- `npm test` runs the unit tests for the scripts and for the desktop import decision.
+- `npm run check:branding` fails if upstream branding is left in the repository's files.

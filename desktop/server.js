@@ -1,14 +1,14 @@
 const express = require('express');
 const path = require('path');
 
-async function startServer(port = 42007) {
+async function startServer(port = 42017) {
     const app = express();
     const isDev = !process.env.NODE_ENV || process.env.NODE_ENV === 'development';
     const basePath = isDev ? __dirname : process.resourcesPath;
 
     app.use(express.static(basePath));
     app.get('/__health', (_, res) => {
-        res.json({ app: 'ICCPlus-Desktop' });
+        res.json({ app: 'Make-Your-ICC' });
     });
     app.use((req, res) => {
         res.sendFile(path.join(basePath, 'index.html'));

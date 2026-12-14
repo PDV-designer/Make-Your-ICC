@@ -8,8 +8,8 @@
         style="text-align: center"
     >
         <Title class="d-flex d-column" tabindex={0} autofocus>
-            <span class="main-title">Interactive CYOA Creator Plus</span>
-            <span class="sub-title">Created by MeanDelay / Recreated by Wahaha303</span>
+            <span class="main-title">Make Your Interactive Choice Creator</span>
+            <span class="sub-title">Maintained by PDV; forked from ICCPv2 by Wahaha303</span>
             <span class="sub-title--version">v{appVersion}</span>
             <span class="sub-title--date">Last Updated: {getDate('2026-12-07T14:00:00Z')}</span>
         </Title>
@@ -23,23 +23,25 @@
                     </div>
                 {/each}
                 <div class="col-12">
-                    <Button href="https://github.com/wahaha303/ICCPlus/releases/latest" target="_blank">
+                    <Button href="https://github.com/PDV-designer/Make-Your-ICC/releases/latest" target="_blank">
                         <Label class="dialog-actions--btn">Download Viewer</Label>
                     </Button>
                 </div>
                 <div class="col-12">
-                    <Button variant="raised" href="https://github.com/wahaha303/ICCPlus-Desktop/releases/latest" target="_blank" class="m-1 w-auto">
+                    <Button variant="raised" href="https://github.com/PDV-designer/Make-Your-ICC/releases/latest" target="_blank" class="m-1 w-auto">
                         <BtnIcon class="mdi mdi-microsoft-windows" />
                         <Label style="text-transform:none">Desktop Version</Label>
                     </Button>
-                    <Button variant="raised" href="https://github.com/wahaha303/ICCPlus" target="_blank" class="m-1 w-auto">
+                    <Button variant="raised" href="https://github.com/PDV-designer/Make-Your-ICC" target="_blank" class="m-1 w-auto">
                         <BtnIcon class="mdi mdi-github" />
                         <Label style="text-transform:none">View on GitHub</Label>
                     </Button>
-                    <Button variant="raised" href="https://ko-fi.com/wahaha303" target="_blank" class="m-1 w-auto">
+                    <!-- The Ko-fi button is turned off for now; the fork has no Ko-fi page yet.
+                    <Button variant="raised" href="https://ko-fi.com/..." target="_blank" class="m-1 w-auto">
                         <BtnIcon class="mdi mdi-heart-box" />
                         <Label style="text-transform:none">Support me on Ko-fi</Label>
                     </Button>
+                    -->
                 </div>
             </div>
         </Content>

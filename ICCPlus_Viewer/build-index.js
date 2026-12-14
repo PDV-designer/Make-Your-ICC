@@ -16,7 +16,7 @@ const cleanedHead = `<head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1" />
-    <title>CYOA Plus 2</title>
+    <title>Interactive CYOA</title>
     <link rel="stylesheet" href="./css/loading.css">
     <script src="./js/core.js"></script>
 </head>

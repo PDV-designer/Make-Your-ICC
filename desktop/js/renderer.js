@@ -1,3 +1,4 @@
+// Requires js/idb-transfer.js to be loaded first (exportAllIndexedDB, importAllIndexedDB).
 let updateContainer, migrateContainer, downloadButton, cancelButton, appDiv;
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -19,7 +20,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 function setupUpdaterUI() {
-    const updatePageUrl = 'https://github.com/wahaha303/ICCPlus-Desktop/releases/latest';
+    const updatePageUrl = 'https://github.com/PDV-designer/Make-Your-ICC/releases/latest';
 
     if (window.electron && window.electron.ipcRenderer) {
         window.electron.ipcRenderer.on('update-available', () => {
@@ -45,61 +46,10 @@ function setupUpdaterUI() {
 async function migrateFromFileOrigin() {
     if (!window.electron?.ipcRenderer) return;
 
-    const result = {};
-    const dbs = await indexedDB.databases();
-
     appDiv.style.display = 'none';
     migrateContainer.classList.remove('hidden');
 
-    for (const { name, version } of dbs) {
-        if (!name) continue;
-
-        const req = indexedDB.open(name, version);
-
-        result[name] = await new Promise((resolve) => {
-            req.onsuccess = () => {
-                const db = req.result;
-                const stores = {};
-                const storeNames = Array.from(db.objectStoreNames);
-                let done = 0;
-
-                if (storeNames.length === 0) {
-                    resolve({ version, stores });
-                    return;
-                }
-
-                storeNames.forEach((storeName) => {
-                    const tx = db.transaction(storeName, 'readonly');
-                    const store = tx.objectStore(storeName);
-                    const cursorReq = store.openCursor();
-                    const records = [];
-
-                    cursorReq.onsuccess = () => {
-                        const cursor = cursorReq.result;
-                        if (cursor) {
-                            let key = cursor.key;
-
-                            if (typeof key === 'string' && key.includes('app.asar')) key = key.split('app.asar')[1];
-                            records.push({
-                                key: key,
-                                value: cursor.value
-                            });
-                            cursor.continue();
-                        } else {
-                            stores[storeName] = {
-                                keyPath: store.keyPath,
-                                autoIncrement: store.autoIncrement,
-                                records
-                            };
-                            if (++done === storeNames.length) {
-                                resolve({ version, stores });
-                            }
-                        }
-                    };
-                });
-            };
-        });
-    }
+    const result = await exportAllIndexedDB();
 
     window.electron.ipcRenderer.send('idb-exported', result);
     window.electron.ipcRenderer.send('switch-to-localhost');
@@ -132,44 +82,7 @@ async function importToIndexedDB() {
         const data = await window.electron.ipcRenderer.invoke('get-migrated-idb-data');
         if (!data || Object.keys(data).length === 0) return;
 
-        for (const [dbName, { version, stores }] of Object.entries(data)) {
-            await new Promise((resolve, reject) => {
-                const req = indexedDB.open(dbName, version);
-
-                req.onupgradeneeded = () => {
-                    const db = req.result;
-                    for (const [storeName, meta] of Object.entries(stores)) {
-                        if (!db.objectStoreNames.contains(storeName)) {
-                            db.createObjectStore(storeName, {
-                                keyPath: meta.keyPath ?? undefined,
-                                autoIncrement: meta.autoIncrement ?? false
-                            });
-                        }
-                    }
-                };
-
-                req.onsuccess = () => {
-                    const db = req.result;
-                    try {
-                        for (const [storeName, { keyPath, records }] of Object.entries(stores)) {
-                            const tx = db.transaction(storeName, 'readwrite');
-                            const store = tx.objectStore(storeName);
-
-                            records.forEach(({ key, value }) => {
-                                keyPath ? store.put(value) : store.put(value, key);
-                            });
-
-                            tx.onerror = () => reject(tx.error);
-                        }
-                        resolve();
-                    } catch (e) {
-                        reject(e);
-                    }
-                };
-
-                req.onerror = () => reject(req.error);
-            });
-        }
+        await importAllIndexedDB(data);
         localStorage.setItem('idbImportedOnce', 'true');
     } catch (err) {
         console.error('IndexedDB import failed:', err);
