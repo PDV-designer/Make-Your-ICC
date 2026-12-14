@@ -10,8 +10,8 @@ const contextMenu = require('electron-context-menu').default;
 const { maybeImportFromUpstream } = require('./upstream-import');
 
 const store = new Store();
-// Fixed port for the local server. Upstream ICC Plus 2 uses 42007; a different
-// port lets both apps run at the same time.
+// Fixed port for the local server. The upstream desktop app uses 42007; a
+// different port lets both apps run at the same time.
 const PORT = 42017;
 let MIGRATION_FILE;
 let mainWindow;

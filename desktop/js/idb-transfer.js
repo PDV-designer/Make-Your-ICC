@@ -1,6 +1,6 @@
 // Export and import of every IndexedDB database on the current origin.
 // Moved out of renderer.js so that both the file:// to localhost migration in
-// renderer.js and the one-time import from ICC Plus 2 desktop
+// renderer.js and the one-time import from the upstream desktop app
 // (upstream-import/) use the same code. Plain browser script: it defines two
 // globals, exportAllIndexedDB() and importAllIndexedDB(data).
 //

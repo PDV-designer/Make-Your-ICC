@@ -89,8 +89,8 @@
 
             Create a user on Neocities or another free hosting service, move to the 'Edit your page' part of the site and upload the Viewer, anyone that enters the page will now see the CYOA.
             
-            <a href="https://github.com/wahaha303/ICCPlus/releases/latest" target="_blank">ICC Plus Viewer</a>
-            https://github.com/wahaha303/ICCPlus/releases/latest
+            <a href="https://github.com/PDV-designer/Make-Your-ICC/releases/latest" target="_blank">Make Your ICC Viewer</a>
+            https://github.com/PDV-designer/Make-Your-ICC/releases/latest
         `
     }, {
         title: 'Can I use a single Viewer for multiple CYOAs?',
@@ -223,6 +223,14 @@
     }];
     const changelogList = [{
         open: true,
+        title: `Make Your ICC v2.11.4 / ${getDate('2026-12-13T12:00:00Z')}`,
+        text: `<span style="color: green">Fork</span>
+        - Make Your Interactive Choice Creator is a fork of ICC Plus 2 by Wahaha303. It is maintained by PDV.
+        - The fork starts from ICC Plus 2 v2.11.4.
+        - The entries below this one are the ICC Plus 2 changelog, kept as it was.
+        `
+    }, {
+        open: false,
         title: `v2.11.4 / ${getDate('2026-12-07T14:00:00Z')}`,
         text: `<span style="color: green">Requirement</span>
         - Added title above each requirement.

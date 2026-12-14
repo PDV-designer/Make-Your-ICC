@@ -1,5 +1,5 @@
 {
-  "name": "iccplus_viewer",
+  "name": "make-your-icc-viewer",
   "private": true,
   "type": "module",
   "scripts": {

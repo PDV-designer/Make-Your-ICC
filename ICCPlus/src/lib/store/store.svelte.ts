@@ -465,7 +465,7 @@ export const app = $state<App>({
     minimizeTemplate: true,
     hideRowMenu: false,
     viewerConfig: {
-        title: 'CYOA Plus 2',
+        title: 'Interactive CYOA',
         favicon: '',
         loadingType: 'ind1',
         loadingBgColor: '#232428',
@@ -609,7 +609,7 @@ export const defaultApp: App = {
     minimizeTemplate: true,
     hideRowMenu: false,
     viewerConfig: {
-        title: 'CYOA Plus 2',
+        title: 'Interactive CYOA',
         favicon: '',
         loadingType: 'ind1',
         loadingBgColor: '#232428',
