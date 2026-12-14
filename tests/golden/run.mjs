@@ -31,7 +31,9 @@ import {
 const SEQUENCES = 16;
 const STEPS = 40;
 const FORMAT = 1;
+// At most this many failing sequences are printed in detail, and at most two per fixture.
 const MAX_REPORTED = 8;
+const MAX_PER_FIXTURE = 2;
 
 const args = process.argv.slice(2);
 const update = args.includes('--update');
@@ -150,7 +152,7 @@ for (const storeName of storeNames) {
             failedSequences += failures.length;
             const steps = golden.sequences.reduce((s, q) => s + q.steps.length, 0);
             console.log(`${failures.length === 0 ? 'PASS' : 'FAIL'}  ${storeName.padEnd(7)} ${fixture}: ${golden.sequences.length} sequences, ${steps} steps${failures.length ? `, ${failures.length} sequence(s) differ` : ''}`);
-            if (failures.length > 0) reported += report(storeName, fixture, failures, Math.max(1, MAX_REPORTED - reported));
+            if (failures.length > 0 && reported < MAX_REPORTED) reported += report(storeName, fixture, failures, Math.min(MAX_PER_FIXTURE, MAX_REPORTED - reported));
         }
     } finally {
         await engine.close();
