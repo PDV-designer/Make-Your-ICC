@@ -10,10 +10,12 @@ from pathlib import Path
 
 from icc_harness.canon import (EDITOR_VERSION, canonicalize, diff_paths,
                                normalize_export)
+from icc_harness.paths import DEMO_PROJECT as DEMO
+from icc_harness.paths import editor_dir
 from icc_harness.roundtrip import roundtrip
 
-REPO = Path(__file__).resolve().parents[2]
-DEMO = REPO / "demo-project.json"
+# The editor is the root of the bundle from $ICC_BUNDLE, else bundles/upstream-v2.11.4.
+REPO = editor_dir()
 TITLE_PATH = "$.rows[0].objects[0].title"
 
 
@@ -98,11 +100,51 @@ def check_new_allowances_are_surgical() -> None:
           "numMultipleTimesMinus")
 
 
+def check_211_requirement_migration_is_surgical() -> None:
+    """The 2.11.0 requirement migration (Finding T5-11) is allowed only at its values."""
+    def req(**kw):
+        base = {"required": True, "requireds": [], "orRequired": [], "orRequireds": [],
+                "id": "", "type": "selFromRows", "reqId": "", "reqPoints": 0,
+                "operator": "", "selNum": 3, "selFromOperators": "1", "more": []}
+        base.update(kw)
+        return base
+
+    def project(r, version="2.9.26"):
+        return {"version": version,
+                "rows": [{"objects": [{"id": "c1", "scores": [{"requireds": [r]}]}]}]}
+
+    orig = project(req())
+    migrated = project(req(reqPoints=3, operator="2", cmpType=0))
+    assert diff_paths(orig, normalize_export(orig, migrated)) == [], \
+        diff_paths(orig, normalize_export(orig, migrated))
+    # a pointCompare requirement gets cmpType 1, and `more` entries get theirs
+    orig_pc = project(req(type="pointCompare", more=[{"type": "id"}, {"type": "points"}]))
+    mig_pc = project(req(type="pointCompare", cmpType=1,
+                         more=[{"type": "id", "cmpType": 1}, {"type": "points", "cmpType": 0}]))
+    assert diff_paths(orig_pc, normalize_export(orig_pc, mig_pc)) == [], \
+        diff_paths(orig_pc, normalize_export(orig_pc, mig_pc))
+    # a value other than the migration's still diffs
+    wrong = project(req(reqPoints=4, operator="3", cmpType=1))
+    path = "$.rows[0].objects[0].scores[0].requireds[0]"
+    assert diff_paths(orig, normalize_export(orig, wrong)) == [
+        f"{path}.cmpType: only in export",
+        f"{path}.operator: '' != '3'",
+        f"{path}.reqPoints: 0 != 4",
+    ], diff_paths(orig, normalize_export(orig, wrong))
+    # a project already at 2.11.0 or later is not migrated, so nothing is allowed
+    orig_new = project(req(), version="2.11.0")
+    mig_new = project(req(reqPoints=3, operator="2", cmpType=0), version="2.11.0")
+    assert len(diff_paths(orig_new, normalize_export(orig_new, mig_new))) == 3
+    print("E. 2.11.0 requirement migration allowance is surgical: reqPoints, operator, "
+          "cmpType")
+
+
 def main() -> int:
     original = check_identity()
     check_not_vacuous(original)
     check_normalization_is_surgical()
     check_new_allowances_are_surgical()
+    check_211_requirement_migration_is_surgical()
     print("ALL ROUND-TRIP CHECKS PASSED")
     return 0
 
