@@ -7,12 +7,16 @@ const path = require('path');
 const log = require('electron-log');
 const Store = require('electron-store').default;
 const contextMenu = require('electron-context-menu').default;
+const { maybeImportFromUpstream } = require('./upstream-import');
 
 const store = new Store();
-const PORT = 42007;
+// Fixed port for the local server. Upstream ICC Plus 2 uses 42007; a different
+// port lets both apps run at the same time.
+const PORT = 42017;
 let MIGRATION_FILE;
 let mainWindow;
 let server;
+let upstreamImportRunning = false;
 
 const gotTheLock = app.requestSingleInstanceLock();
 if (!gotTheLock) {
@@ -70,8 +74,8 @@ function setupAutoUpdater() {
 
 	autoUpdater.setFeedURL({
 		provider: 'github',
-		owner: 'wahaha303',
-		repo: 'ICCPlus-Desktop',
+		owner: 'PDV-designer',
+		repo: 'Make-Your-ICC',
 		token: process.env.AUTO_UPDATE_TOKEN
 	});
 	
@@ -97,6 +101,12 @@ app.whenReady().then(async () => {
             }
         }
         MIGRATION_FILE = path.join(app.getPath('userData'), 'idb-migration.json');
+        upstreamImportRunning = true;
+        try {
+            await maybeImportFromUpstream({ app, store });
+        } finally {
+            upstreamImportRunning = false;
+        }
         createWindow();
     } catch (err) {
         dialog.showErrorBox('Application Error', err.message);
@@ -105,6 +115,9 @@ app.whenReady().then(async () => {
 });
 
 app.on('window-all-closed', () => {
+    // The hidden windows of the upstream import close before the main window
+    // exists; that must not quit the app.
+    if (upstreamImportRunning) return;
     if (process.platform !== 'darwin') {
         app.quit();
     }
