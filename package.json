@@ -1,0 +1,13 @@
+{
+  "name": "make-your-icc",
+  "version": "2.11.4",
+  "private": true,
+  "description": "Make Your Interactive Choice Creator, a fork of ICC Plus 2.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"scripts/test/*.test.mjs\" \"desktop/test/*.test.js\"",
+    "version:check": "node scripts/check-version.mjs",
+    "version:sync": "node scripts/sync-version.mjs",
+    "check:branding": "node scripts/check-branding.mjs"
+  }
+}

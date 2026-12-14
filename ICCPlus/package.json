@@ -1,7 +1,6 @@
 {
   "name": "iccplus",
   "private": true,
-  "version": "2.11.4",
   "type": "module",
   "scripts": {
     "dev": "vite",

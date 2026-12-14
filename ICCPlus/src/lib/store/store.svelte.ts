@@ -8,7 +8,7 @@ import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 import { tick } from 'svelte';
 import z from 'zod';
 import { autoSave, categoryMap, cyoaAbortController, setShortcut, textFonts } from './editor.svelte';
-export const appVersion = '2.11.4';
+export const appVersion: string = __APP_VERSION__;
 export const filterStyling = {
     selFilterBlurIsOn: false,
     selFilterBlur: 0,
