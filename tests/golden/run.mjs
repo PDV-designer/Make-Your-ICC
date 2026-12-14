@@ -54,6 +54,19 @@ function pick(rng, candidates) {
     return candidates[candidates.length - 1].a;
 }
 
+// Some actions make the upstream store throw (for example, deselecting a choice that divides a point
+// type after a choice that multiplies two point types). In the viewer the click handler's promise is
+// rejected and the state stays as the store left it. The suite does the same: it records the error
+// message with the step, keeps going from the state the store left, and checks the message on replay.
+async function applyCatching(engine, a) {
+    try {
+        await engine.apply(a);
+        return null;
+    } catch (err) {
+        return String(err?.message ?? err);
+    }
+}
+
 async function capture(engine, fixture) {
     const text = fs.readFileSync(path.join(fixturesDir, fixture), 'utf8');
     const golden = { fixture, format: FORMAT, initial: null, sequences: [] };
@@ -69,9 +82,9 @@ async function capture(engine, fixture) {
             const candidates = engine.candidates();
             if (candidates.length === 0) break;
             const a = pick(rng, candidates);
-            await engine.apply(a);
+            const e = await applyCatching(engine, a);
             const next = engine.snapshot();
-            steps.push({ a, d: diffState(prev, next) });
+            steps.push(e ? { a, d: diffState(prev, next), e } : { a, d: diffState(prev, next) });
             prev = next;
         }
         golden.sequences.push({ seed, steps });
@@ -95,11 +108,12 @@ async function check(engine, fixture, golden) {
             continue;
         }
         for (let j = 0; j < seq.steps.length; j++) {
-            const { a, d } = seq.steps[j];
-            await engine.apply(a);
+            const { a, d, e } = seq.steps[j];
+            const error = await applyCatching(engine, a);
             expected = applyDiff(expected, d);
             actual = engine.snapshot();
             diff = describeDifferences(expected, actual);
+            if ((e ?? null) !== error) diff.unshift(`store error: expected ${JSON.stringify(e ?? null)}, got ${JSON.stringify(error)}`);
             if (diff.length > 0) {
                 failures.push({ sequence: i, step: j, actions: seq.steps.slice(0, j + 1).map(s => formatAction(s.a)), diff });
                 break;
