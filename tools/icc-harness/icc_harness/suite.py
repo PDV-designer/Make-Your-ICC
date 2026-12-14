@@ -103,6 +103,10 @@ def main() -> int:
                     help="earlier report to compare against; sets the exit code")
     args = ap.parse_args()
     bundle = bundle_dir(args.bundle)
+    if args.out:
+        # Created before the run, so a bad --out fails at once rather than after it.
+        # The default place for reports, runs/, is gitignored and absent in a clean checkout.
+        args.out.parent.mkdir(parents=True, exist_ok=True)
     manifest = json.loads(MANIFEST.read_text())
     entries = [e for e in manifest["entries"] if not args.only or args.only in e["cases"]]
 
