@@ -23,6 +23,66 @@ The bundle quotes are from `Viewer/js/app.Dx0RMNpv.js` (minified, unmodified).
 > reports false losses. Two export behaviors did change; see Findings T5-9 and T5-10.
 > Recorded probe output below is left as it was measured on 2.9.26.
 
+> **Version note (2026-12-13, Make-Your-ICC T0.2).** The harness now lives in
+> Make-Your-ICC at `tools/icc-harness` and runs against downloaded release bundles
+> instead of an ICCPlus checkout (see "Layout and commands" below). It was re-verified
+> against upstream **v2.11.4** (`Viewer/js/app.DDzuB6SX.js`, editor
+> `js/app.h9pYPoPz.js`, from release `upstream-v2.11.4`). Findings 1 to 7 and T5-1 to
+> T5-8 still hold: `verify_selectors.py` and `verify_settle.py` pass unchanged, and no
+> constant in `selectors.py` or `roundtrip.py` had to change. Checked by structure in the
+> v2.11.4 bundle: `window.debugApp=app` is still set in both the Viewer and the editor
+> (Finding 3); the ready path still runs `o&&o.remove(),r&&r.remove()` on `#indicator`
+> and `#projectSize` (Finding 4); `Failed to load data.` is still the rejection text
+> (Finding 4b). What changed is the editor export: Finding T5-9 needed
+> `EDITOR_VERSION = "2.11.4"`, and the new Finding T5-11 (a 2.11.0 requirement
+> migration) made `verify_roundtrip.py` fail until `canon.py` allowed it. The identity
+> round-trip of `demo-project.json` now has 30 raw diffs before normalization, up from 18
+> on 2.10.4; the 12 new ones are T5-11.
+
+## Layout and commands (Make-Your-ICC)
+
+Paths are relative to `tools/icc-harness`. Every path is resolved from the package's own
+location (`icc_harness/paths.py`), never from the working directory.
+
+- `bundles/<tag>/` (gitignored): a built bundle with the ICCPlus checkout layout. The
+  editor is at its root, the web viewer under `Viewer/`, the local viewer under
+  `LocalViewer/`. Fill it with `./fetch_bundles.sh [tag]` (default `upstream-v2.11.4`;
+  prefix `GH_TOKEN=$(gh auth token --user PDV-designer)` when that is not the active gh
+  account).
+- Bundle selection for every CLI: `--bundle DIR`, else `$ICC_BUNDLE`, else
+  `bundles/upstream-v2.11.4`. The `verify_*.py` scripts read only `$ICC_BUNDLE`.
+- `fixtures/`: the ICCPlus fixtures plus `demo-project.json`, `demo-project.fixed.json`
+  and `demo-project.expr.json`, which lived at the ICCPlus repo root.
+- `fixtures/engine/`: the moon-jump fixtures, case files and `build_*.py` generators.
+  Regenerate with `cd fixtures/engine && python3 build_fixtures.py` (and the other
+  builders); they read `fixtures/demo-project.json` and reproduce the committed
+  fixtures byte for byte (checked 2026-12-13). `fixture-rowcap-1/2.json` have no case
+  file. `cases-multi.json` and `cases-multitier.json` were written for T0.2 from the
+  traces recorded in the moon-jump engine notes, because `run_multi.py` and
+  `run_multitier.py` only printed traces.
+- Drivers: `icc_harness.run` (stock; select/deselect of choices), `icc_harness.ms`
+  (moon-jump `run_ms.py`: also addons, multi-select `+`/`-`, counter text, rendered text,
+  point-bar text), `icc_harness.addon` (alias of `ms`; `run_addon.py` was a subset of
+  `run_ms.py`), and the trace printers `icc_harness.multi` and `icc_harness.multitier`.
+- `fixtures/suite.json` maps every case file to its project(s) and driver.
+
+Run everything against a bundle (one command; never pipe it through `tail`/`head`):
+
+```bash
+uv run python -m icc_harness.suite --bundle bundles/upstream-v2.11.4 --out runs/report.json
+```
+
+It runs every case file in `fixtures/suite.json` and then the three `verify_*.py`
+checks, prints one line per case file to stderr, and exits 0 only if everything passed.
+Add `--compare baseline/upstream-v2.11.4.json` to check a different build against the
+recorded upstream baseline instead: the exit code is then 0 iff every case has the same
+status, mismatches and totals as in the baseline. `--only <substring>` and
+`--no-checks` narrow the run.
+
+The baseline report `baseline/upstream-v2.11.4.json` was recorded with that command on
+2026-12-13. Its failures are baseline findings (see "Baseline findings on v2.11.4" at
+the end), not regressions.
+
 ---
 
 ## Finding 1 (DEAD END) — the Viewer is **not** a Vue app; there is no Vuex store
@@ -901,3 +961,61 @@ it bounds on each of the two multi-select paths.
 Both are allowed by `canon.py` at exactly their migration values (`False` and `0`), for
 objects and for addons. A value the project actually set, or any other value, still
 diffs; `verify_roundtrip.py` check D asserts this.
+
+## Finding T5-11: the 2.11.0 editor migrates requirements of pre-2.11.0 projects
+
+Measured 2026-12-13 on upstream v2.11.4. `verify_roundtrip.py` check A failed with 13
+diffs on `demo-project.json` (`"version": "2.9.26"`): the `$.version` restamp (T5-9,
+fixed by bumping `EDITOR_VERSION`) and three per requirement on the four `selFromRows`
+score requirements in row 1:
+
+```
+$.rows[1].objects[0].scores[1].requireds[0].cmpType: only in export
+$.rows[1].objects[0].scores[1].requireds[0].operator: '' != '2'
+$.rows[1].objects[0].scores[1].requireds[0].reqPoints: 0 != 3
+```
+
+Source: the editor's import (function `bn` in `js/app.h9pYPoPz.js`) runs a migration
+when the project's version is below 2.11.0 (absent counts as "1.18.9"). For `selFromRows`,
+`selFromGroups` and `selFromWhole` it sets `reqPoints = selNum` and
+`operator = {"1":"2","2":"3","3":"4","4":"6"}[selFromOperators]` (or "1" when
+`selFromOperators` is absent). For those types and `points` / `pointCompare` it fills a
+missing `cmpType` (1 for `pointCompare`, else 0), and it sets `cmpType` on each `more`
+entry (1 for type "id", 0 for type "points"). It recurses into `orRequireds` and nested
+`requireds`. So 2.11 moved the selection count and comparison from `selNum` /
+`selFromOperators` to `reqPoints` / `operator`.
+
+`canon.py` now undoes exactly these values for projects below 2.11.0, and only where the
+export holds the migrated value. `verify_roundtrip.py` check E asserts that other values
+still diff and that a 2.11.0 project gets no allowance.
+
+## Baseline findings on v2.11.4
+
+Recorded in `baseline/upstream-v2.11.4.json` (244 cases in 24 case files, 27 project
+runs, plus the three checks). Two cases fail. Both are recorded as baseline findings and
+neither case file was changed.
+
+**`engine/cases-free100.json` `v5-row-gated-companion-off`: got 1000, want 900.** This
+is an expectation that records the desired behavior, not the measured one. The moon-jump
+generator report already records variant 5 ("companion in a row gated on the partner")
+as not working, because the discount applies while the row is not rendered. The same
+case also fails against the v2.10.4 Viewer (ICCPlus commit 1dfcbca, `Viewer/` checked
+out to a scratch directory), so it is not a v2.11 change.
+
+**`engine/cases-msprice.json` `J-addon-freed-parent-halved`: got 2850, want 2900.** This
+is a behavior change between v2.10.4 and v2.11.4: the case passes against the v2.10.4
+Viewer (same scratch check) and fails on v2.11.4 on every run. The fixture is at version
+2.9.26. The failing piece is the addon's refund score `s-j-addonr` on `addon-j1`, whose
+requirement is `selFromGroups` on `group-jd` with `selNum: 1`, `reqPoints: 0`,
+`operator: ""`. The same requirement shape on choice scores (`J-100-freed-*`, `J-50-freed`)
+still passes. Cause: the Viewer's load
+migration (function `ll` in `Viewer/js/app.DDzuB6SX.js`, the same 2.11.0 migration as
+T5-11) is called for row, object and addon `requireds`, but the loop over an addon's
+`scores` only handles `isNotRecalculatable` and does not migrate the score requirements.
+The addon's refund requirement then keeps `reqPoints: 0` / `operator: ""`, which the
+2.11 evaluator does not treat as "at least 1 selected from group-jd". Confirmed
+2026-12-13: a scratch copy of `fixture-msprice.json` with that one requirement
+hand-migrated (`reqPoints: 1`, `operator: "2"`, `cmpType: 0`) passes both `J-addon-*`
+cases on v2.11.4. So this is an upstream v2.11 bug that affects any pre-2.11.0 project
+with a `selFrom*` (and probably `points` / `pointCompare`) requirement on an addon score.
+The call-site reading is from minified code; the hand-migration result is measured.

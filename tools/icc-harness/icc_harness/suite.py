@@ -70,10 +70,17 @@ def _key_results(report: dict) -> dict:
     return keyed
 
 
-def compare(report: dict, baseline: dict) -> list[str]:
-    """Differences between two reports, case by case. Empty when they agree."""
+def compare(report: dict, baseline: dict, partial: bool = False) -> list[str]:
+    """Differences between two reports, case by case. Empty when they agree.
+
+    With `partial` (a run narrowed by --only or --no-checks), entries the run did not
+    attempt are not reported as missing.
+    """
     fields = ("status", "mismatches", "totals")
     got, want = _key_results(report), _key_results(baseline)
+    if partial:
+        ran = {k[:2] for k in got}
+        want = {k: v for k, v in want.items() if k[:2] in ran}
     diffs = []
     for key in sorted(set(got) | set(want)):
         g, w = got.get(key), want.get(key)
@@ -140,7 +147,8 @@ def main() -> int:
         sys.stdout.write(text)
 
     if args.compare:
-        diffs = compare(report, json.loads(args.compare.read_text()))
+        diffs = compare(report, json.loads(args.compare.read_text()),
+                        partial=bool(args.only or args.no_checks))
         for d in diffs:
             print("DIFF " + d, file=sys.stderr)
         print(f"compare: {len(diffs)} difference(s) from {args.compare}", file=sys.stderr)
