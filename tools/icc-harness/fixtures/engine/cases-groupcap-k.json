@@ -1,0 +1,5 @@
+{"cases":[
+ {"name":"selNum-k-caps-the-group-at-exactly-k","actions":[
+   {"select":"choice-g1"},{"select":"choice-g2"},{"select":"choice-g3"},{"select":"choice-g4"}],
+  "comment":"run against fixture-groupcap-k1/k2/k3; totals 100-k prove the cap size"}
+]}

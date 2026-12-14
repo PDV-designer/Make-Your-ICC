@@ -1,0 +1,13 @@
+{
+  "cases": [
+    { "name": "pick-1-3",
+      "actions": [{"select": "choice-fkr5"}, {"select": "choice-z2xm"}],
+      "expect": { "totals": {"point-kaz2": 1} } },
+    { "name": "pick-1-2",
+      "actions": [{"select": "choice-fkr5"}, {"select": "choice-rkmj"}],
+      "expect": { "totals": {"point-kaz2": 2} } },
+    { "name": "pick-1-2-3",
+      "actions": [{"select": "choice-fkr5"}, {"select": "choice-rkmj"}, {"select": "choice-z2xm"}],
+      "expect": { "totals": {"point-kaz2": 5} } }
+  ]
+}

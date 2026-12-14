@@ -1,0 +1,9 @@
+{"cases":[
+ {"name":"gated-before",
+  "actions":[],
+  "expect":{"choices":{"choice-B":{"enabled":false,"visible":false},
+                       "choice-C":{"enabled":false,"visible":true}}}},
+ {"name":"gated-after","actions":[{"select":"choice-A"}],
+  "expect":{"choices":{"choice-B":{"enabled":true,"visible":true},
+                       "choice-C":{"enabled":true,"visible":true}}}}
+]}

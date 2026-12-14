@@ -1,0 +1,2195 @@
+{
+  "project": "../../fixtures/demo-project.expr-signfix.json",
+  "results": [
+    {
+      "case": "forward-1-3",
+      "status": "ok",
+      "totals": {
+        "point-kaz2": 1,
+        "point-cnt0": 2
+      },
+      "choices": {
+        "choice-u5e2": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-iuk8": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-gxr5": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-awuk": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-fkr5": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-rkmj": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-z2xm": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-d3kr": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-eXPR": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        }
+      },
+      "mismatches": [],
+      "trace": [
+        {
+          "after": null,
+          "state": {
+            "totals": {
+              "point-kaz2": 0,
+              "point-cnt0": 0
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-fkr5"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 1,
+              "point-cnt0": 1
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-z2xm"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 1,
+              "point-cnt0": 2
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "forward-1-2",
+      "status": "ok",
+      "totals": {
+        "point-kaz2": 2,
+        "point-cnt0": 2
+      },
+      "choices": {
+        "choice-u5e2": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-iuk8": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-gxr5": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-awuk": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-fkr5": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-rkmj": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-z2xm": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-d3kr": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-eXPR": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        }
+      },
+      "mismatches": [],
+      "trace": [
+        {
+          "after": null,
+          "state": {
+            "totals": {
+              "point-kaz2": 0,
+              "point-cnt0": 0
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-fkr5"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 1,
+              "point-cnt0": 1
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-rkmj"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 2,
+              "point-cnt0": 2
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "forward-1-2-3",
+      "status": "ok",
+      "totals": {
+        "point-kaz2": 3,
+        "point-cnt0": 3
+      },
+      "choices": {
+        "choice-u5e2": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-iuk8": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-gxr5": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-awuk": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-fkr5": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-rkmj": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-z2xm": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-d3kr": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-eXPR": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        }
+      },
+      "mismatches": [],
+      "trace": [
+        {
+          "after": null,
+          "state": {
+            "totals": {
+              "point-kaz2": 0,
+              "point-cnt0": 0
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-fkr5"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 1,
+              "point-cnt0": 1
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-rkmj"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 2,
+              "point-cnt0": 2
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-z2xm"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 3,
+              "point-cnt0": 3
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "reverse-3-2-1",
+      "status": "ok",
+      "totals": {
+        "point-kaz2": 3,
+        "point-cnt0": 3
+      },
+      "choices": {
+        "choice-u5e2": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-iuk8": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-gxr5": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-awuk": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-fkr5": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-rkmj": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-z2xm": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-d3kr": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-eXPR": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        }
+      },
+      "mismatches": [],
+      "trace": [
+        {
+          "after": null,
+          "state": {
+            "totals": {
+              "point-kaz2": 0,
+              "point-cnt0": 0
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-z2xm"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 0,
+              "point-cnt0": 1
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-rkmj"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 1,
+              "point-cnt0": 2
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-fkr5"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 3,
+              "point-cnt0": 3
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "toggle-churn",
+      "status": "ok",
+      "totals": {
+        "point-kaz2": 3,
+        "point-cnt0": 3
+      },
+      "choices": {
+        "choice-u5e2": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-iuk8": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-gxr5": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-awuk": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-fkr5": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-rkmj": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-z2xm": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-d3kr": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-eXPR": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        }
+      },
+      "mismatches": [],
+      "trace": [
+        {
+          "after": null,
+          "state": {
+            "totals": {
+              "point-kaz2": 0,
+              "point-cnt0": 0
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-fkr5"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 1,
+              "point-cnt0": 1
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-rkmj"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 2,
+              "point-cnt0": 2
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-z2xm"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 3,
+              "point-cnt0": 3
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "deselect": "choice-rkmj"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 1,
+              "point-cnt0": 2
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-rkmj"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 3,
+              "point-cnt0": 3
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "overshoot-retreat",
+      "status": "ok",
+      "totals": {
+        "point-kaz2": 3,
+        "point-cnt0": 3
+      },
+      "choices": {
+        "choice-u5e2": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-iuk8": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-gxr5": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-awuk": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-fkr5": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-rkmj": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-z2xm": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-d3kr": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-eXPR": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        }
+      },
+      "mismatches": [],
+      "trace": [
+        {
+          "after": null,
+          "state": {
+            "totals": {
+              "point-kaz2": 0,
+              "point-cnt0": 0
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-fkr5"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 1,
+              "point-cnt0": 1
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-rkmj"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 2,
+              "point-cnt0": 2
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-z2xm"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 3,
+              "point-cnt0": 3
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-d3kr"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 4,
+              "point-cnt0": 4
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "deselect": "choice-d3kr"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 3,
+              "point-cnt0": 3
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "full-set",
+      "status": "ok",
+      "totals": {
+        "point-kaz2": 4,
+        "point-cnt0": 4
+      },
+      "choices": {
+        "choice-u5e2": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-iuk8": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-gxr5": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-awuk": {
+          "selected": false,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-fkr5": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-rkmj": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-z2xm": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-d3kr": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        },
+        "choice-eXPR": {
+          "selected": true,
+          "enabled": true,
+          "visible": true
+        }
+      },
+      "mismatches": [],
+      "trace": [
+        {
+          "after": null,
+          "state": {
+            "totals": {
+              "point-kaz2": 0,
+              "point-cnt0": 0
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-fkr5"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 1,
+              "point-cnt0": 1
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-rkmj"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 2,
+              "point-cnt0": 2
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-z2xm"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 3,
+              "point-cnt0": 3
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        },
+        {
+          "after": {
+            "select": "choice-d3kr"
+          },
+          "state": {
+            "totals": {
+              "point-kaz2": 4,
+              "point-cnt0": 4
+            },
+            "choices": {
+              "choice-u5e2": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-iuk8": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-gxr5": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-awuk": {
+                "selected": false,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-fkr5": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-rkmj": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-z2xm": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-d3kr": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              },
+              "choice-eXPR": {
+                "selected": true,
+                "enabled": true,
+                "visible": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{"cases":[
+ {"name":"baseline","actions":[],
+  "expect":{"totals":{"point-p1":1000},
+            "choices":{"choice-B":{"enabled":true,"visible":true},
+                       "choice-D":{"enabled":false,"visible":true}}}},
+ {"name":"C-alone-score-applies","actions":[{"select":"choice-C"}],
+  "expect":{"totals":{"point-p1":900}}},
+ {"name":"A-then-B-blocked","actions":[{"select":"choice-A"}],
+  "expect":{"choices":{"choice-B":{"enabled":false,"visible":true},
+                       "choice-D":{"enabled":true,"visible":true}}}},
+ {"name":"A-then-C-score-suppressed","actions":[{"select":"choice-A"},{"select":"choice-C"}],
+  "expect":{"totals":{"point-p1":1000},"choices":{"choice-C":{"selected":true}}}},
+ {"name":"C-then-A-score-retracted","actions":[{"select":"choice-C"},{"select":"choice-A"}],
+  "expect":{"totals":{"point-p1":1000},"choices":{"choice-C":{"selected":true}}}},
+ {"name":"B-then-A","actions":[{"select":"choice-B"},{"select":"choice-A"}],
+  "expect":{"choices":{"choice-B":{"selected":false},"choice-A":{"selected":true}}}}
+]}

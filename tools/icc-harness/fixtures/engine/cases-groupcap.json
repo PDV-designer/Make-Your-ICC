@@ -1,0 +1,16 @@
+{"cases":[
+ {"name":"baseline-all-enabled","actions":[],
+  "expect":{"choices":{"choice-g1":{"enabled":true},"choice-g4":{"enabled":true}}}},
+ {"name":"one-selected","actions":[{"select":"choice-g1"}],
+  "expect":{"totals":{"point-p1":99},
+            "choices":{"choice-g2":{"enabled":true},"choice-g3":{"enabled":true}}}},
+ {"name":"at-cap-others-still-look-enabled","actions":[{"select":"choice-g1"},{"select":"choice-g3"}],
+  "expect":{"totals":{"point-p1":98},
+            "choices":{"choice-g2":{"enabled":true},"choice-g4":{"enabled":true},
+                       "choice-g1":{"selected":true},"choice-g3":{"selected":true}}}},
+ {"name":"selecting-a-third-swaps-out-the-oldest","actions":[{"select":"choice-g1"},{"select":"choice-g2"},{"select":"choice-g3"}],
+  "expect":{"totals":{"point-p1":98},
+            "choices":{"choice-g1":{"selected":false},
+                       "choice-g2":{"selected":true},
+                       "choice-g3":{"selected":true}}}}
+]}
