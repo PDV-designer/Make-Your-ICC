@@ -19,7 +19,7 @@
 	},
 	"keywords": [],
 	"author": "PDV",
-	"license": "ISC",
+	"license": "MIT",
 	"description": "Make Your Interactive Choice Creator desktop app",
 	"dependencies": {
 		"dotenv": "^18.0.10",
