@@ -464,7 +464,7 @@ export const app = $state<App>({
     minimizeTemplate: true,
     hideRowMenu: false,
     viewerConfig: {
-        title: 'Interactive CYOA',
+        title: 'Make Your Interactive',
         favicon: '',
         loadingType: 'ind1',
         loadingBgColor: '#232428',
@@ -608,7 +608,7 @@ export const defaultApp: App = {
     minimizeTemplate: true,
     hideRowMenu: false,
     viewerConfig: {
-        title: 'Interactive CYOA',
+        title: 'Make Your Interactive',
         favicon: '',
         loadingType: 'ind1',
         loadingBgColor: '#232428',

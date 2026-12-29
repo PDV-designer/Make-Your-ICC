@@ -94,7 +94,7 @@
                         </div>
                         <div class="col-lg-8 gy-2">
                             <Textfield bind:value={app.viewerConfig.title} onchange={() => {
-                                if (app.viewerConfig.title === '') app.viewerConfig.title = 'Interactive CYOA';
+                                if (app.viewerConfig.title === '') app.viewerConfig.title = 'Make Your Interactive';
                             }} label="Tab Title" variant="filled" />
                             This text appears in browser tabs and search results.
                         </div>
